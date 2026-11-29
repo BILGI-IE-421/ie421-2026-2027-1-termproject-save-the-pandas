@@ -20,5 +20,3 @@ List every use of an AI assistant (ChatGPT, Claude, Copilot, Gemini, etc.) in th
 | YYYY-MM-DD | ChatGPT | (what you asked) | (file/section) | (how you checked it) |
 
 Sections written entirely in our own words: data card, limitations, conclusions.
-
-Sections written entirely in our own words: data card, limitations, conclusions.
