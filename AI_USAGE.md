@@ -17,6 +17,5 @@ List every use of an AI assistant (ChatGPT, Claude, Copilot, Gemini, etc.) in th
 | 2026-11-28 | Claude | Suggest a non-obvious RQ3 figure; write code for the damage-per-death histogram (Fig. 3); make the script find the repo root when run from any folder | `scripts/figures.py` (`fig3_rq3_damage_per_death`), `visuals/fig3_rq3_damage_per_death.png` | Recomputed n = 410, the GDP split ($4,278) and both medians by hand in pandas; ran the script from the repo root and from inside a notebook |
 | 2026-11-29 | Claude | Write the interactive plotly chart (damage per death vs GDP per capita, with country highlight menu) | `scripts/interactive_figure.py`, `visuals/interactive_damage_per_death.html` | Checked Spearman ρ = 0.61 in pandas; spot-checked hover values (e.g. Turkey 2023) against `cleaned_data.csv` |
 | 2026-11-29 | Claude | Draft README file descriptions and run steps | `README.md` | Checked every listed file exists and ran the commands in order; findings rewritten in our own words |
-| YYYY-MM-DD | ChatGPT | (what you asked) | (file/section) | (how you checked it) |
 
 Sections written entirely in our own words: data card, limitations, conclusions.
