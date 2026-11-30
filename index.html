@@ -60,6 +60,10 @@
     .figure-card { padding: 18px 18px 12px; }
     figure { margin: 0; }
     figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .embed { display: block; width: 100%; border: 0; border-radius: 10px; background: white; }
+    .embed-interactive { height: 980px; }
+    .embed-map { height: 780px; }
+    .subhead { font-size: 1.15rem; margin: 30px 0 12px; }
     figcaption { color: var(--muted); font-size: .88rem; padding: 13px 5px 3px; }
     .source { display: block; margin-top: 5px; color: #43536a; font-weight: 650; }
     .explanation-grid {
@@ -89,6 +93,8 @@
       main { padding: 30px 16px 55px; }
       .explanation-grid, .source-list { grid-template-columns: 1fr; }
       .figure-card { padding: 10px 10px 8px; }
+      .embed-interactive { height: 1100px; }
+      .embed-map { height: 520px; }
       .text-card { padding: 18px; }
       nav .nav-inner { padding: 0 16px; gap: 20px; }
     }
@@ -102,8 +108,9 @@
       <p>
         Earthquakes are natural events, but their consequences are shaped by the places
         and communities they affect. This project explores how reported human and
-        economic losses vary across income groups and how reported deaths relate to
-        earthquake magnitude and recorded tsunami association.
+        economic losses vary across income groups, how reported deaths relate to
+        earthquake magnitude and recorded tsunami association, and whether higher
+        reported deaths go together with greater economic damage.
       </p>
       <div class="team">Team: Save the Pandas</div>
     </div>
@@ -114,6 +121,8 @@
       <a href="#overview">Overview</a>
       <a href="#rq1">GDP groups</a>
       <a href="#rq2">Magnitude &amp; tsunami</a>
+      <a href="#rq3">Deaths &amp; damage</a>
+      <a href="#map">World map</a>
       <a href="#methodology">Data &amp; limitations</a>
     </div>
   </nav>
@@ -232,11 +241,169 @@
       </div>
 
       <div class="note">
-        <strong>Interpretation note:</strong> The current chart is an exploratory
-        comparison of mean deaths by magnitude interval. If the final RQ explicitly
-        requires comparing both human and economic losses within the same
-        half-unit magnitude band, the analysis and figure should be extended to
-        include economic damage and use half-unit bands before making that claim.
+        <strong>Scope note:</strong> This chart shows the human-loss side of RQ2 in
+        0.25-magnitude intervals. The comparison of median losses within the same
+        half-unit magnitude band, with 95% bootstrap intervals, is in our EDA
+        notebook (<code>scripts/eda.ipynb</code>): in every band where both groups
+        have at least 10 events, the interval for the difference between
+        tsunami-associated and other earthquakes includes zero. The trend chart
+        below and the world map look at the tsunami association from other angles.
+      </div>
+
+      <h3 class="subhead">Trend: how often are significant earthquakes associated with a tsunami?</h3>
+      <div class="figure-card">
+        <figure>
+          <img src="visuals/fig4_trend_tsunami_share.png"
+               alt="Line chart of the yearly share of significant magnitude 6.5 and above earthquakes with a recorded tsunami association, 1960 to 2024, fluctuating around 50 percent.">
+          <figcaption>
+            Each point is the share of significant earthquakes of magnitude 6.5 or
+            above in that year that have a recorded NOAA tsunami association
+            (n = 1,012 earthquakes).
+            <span class="source">Source: NOAA Significant Earthquakes.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>How to read the figure</h3>
+          <p>
+            Across 1960–2024 the yearly share moves between about 14% and 86%, with
+            an average of 52.6%. There is no clear long-term rise or fall: in most
+            years roughly half of the large significant earthquakes in the NOAA
+            database have a recorded tsunami association. Years with few large
+            earthquakes produce larger jumps.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <!-- TODO: write the limitations for this figure in our own words (course rule). -->
+          <p>[To be written by the team.]</p>
+        </article>
+      </div>
+
+    </section>
+
+    <section class="section" id="rq3">
+      <div class="section-head">
+        <div class="kicker">Research question 3</div>
+        <h2>Do higher reported deaths go together with greater economic damage?</h2>
+        <p class="rq">
+          We first look at how damage and deaths split for each earthquake, by
+          dividing total damage by reported deaths, and compare poorer and richer
+          countries. The interactive chart then shows the deaths–damage relationship
+          for every earthquake that has both values.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <figure>
+          <img src="visuals/fig3_rq3_damage_per_death.png"
+               alt="Two overlapping histograms of economic damage per reported death on a log scale; the richer half of events sits far to the right of the poorer half, with medians of about 20.3 million and 0.94 million US dollars.">
+          <figcaption>
+            Distribution of economic damage per reported death (2024 US$, log scale)
+            for events in the poorer and richer half, split at the median GDP per
+            capita of all events with GDP data ($4,278). Dashed lines mark the
+            medians. n = 410 earthquakes with a reported death toll, a damage figure
+            and World Bank GDP. This ratio is not a value of a human life.
+            <span class="source">Sources: NOAA Significant Earthquakes; World Bank GDP per capita; FRED CPI.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>How to read the figure</h3>
+          <p>
+            The median damage per reported death is about $0.94 million in the
+            poorer half and about $20.3 million in the richer half, roughly 22 times
+            higher. The two distributions overlap, but most richer-half events lie
+            to the right of the poorer-half median.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <!-- TODO: write the limitations for this figure in our own words (course rule). -->
+          <p>[To be written by the team.]</p>
+        </article>
+      </div>
+
+      <h3 class="subhead">Interactive: reported deaths and economic damage</h3>
+      <div class="figure-card">
+        <figure>
+          <iframe class="embed embed-interactive" src="visuals/interactive_rq3_deaths_vs_damage.html"
+                  title="Interactive scatter plot of reported deaths against economic damage, with a tsunami filter and a magnitude range slider"
+                  loading="lazy"></iframe>
+          <figcaption>
+            Each point is one earthquake with a reported death toll and a damage
+            figure (n = 438). Use the menu to filter by tsunami association and the
+            sliders to choose a magnitude range; the trend line, Spearman's ρ and n
+            are recalculated for the selection. Hover over a point for its details.
+            <span class="source">Sources: NOAA Significant Earthquakes; FRED CPI.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>How to read the figure</h3>
+          <p>
+            With all 438 earthquakes selected, Spearman's ρ is 0.44: earthquakes
+            with more reported deaths tend to have more reported damage, but the
+            points are widely spread, so the death toll alone says little about the
+            damage of a single earthquake.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <!-- TODO: write the limitations for this figure in our own words (course rule). -->
+          <p>[To be written by the team.]</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="map">
+      <div class="section-head">
+        <div class="kicker">Bringing the questions together</div>
+        <h2>Where does each reported death come with the most economic damage?</h2>
+        <p class="rq">
+          The world map combines the three questions: country colour shows the
+          median damage per reported death (income and losses), and epicentre
+          points show which earthquakes had a recorded tsunami association.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <figure>
+          <iframe class="embed embed-map" src="visuals/map_damage_per_death.html"
+                  title="World map coloured by median economic damage per reported death in each country"
+                  loading="lazy"></iframe>
+          <figcaption>
+            Countries with at least 3 earthquakes that have a reported death toll,
+            a damage figure and World Bank GDP are coloured (30 countries, 410
+            earthquakes). Dark grey: significant earthquakes recorded, but death or
+            damage is blank in NOAA for most. Light grey: no significant earthquake
+            in NOAA, 1960–2024. Hover over a country for its counts.
+            <span class="source">Sources: NOAA Significant Earthquakes; World Bank GDP per capita; FRED CPI.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>How to read the figure</h3>
+          <p>
+            Darker countries have more damage per reported death. Japan, the USA and
+            Italy are among the darkest; Afghanistan, Pakistan, Nepal, the
+            Philippines and Indonesia are among the lightest. Turkey has a median
+            of about $1.5 million per reported death.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <!-- TODO: write the limitations for this figure in our own words (course rule). -->
+          <p>[To be written by the team.]</p>
+        </article>
       </div>
     </section>
 
