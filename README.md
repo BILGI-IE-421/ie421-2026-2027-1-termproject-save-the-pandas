@@ -42,4 +42,5 @@ python scripts/interactive_figure.py
 
 ## Hosting
 The project is hosted using GitHub Pages: https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-save-the-pandas
+
 Website: https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-save-the-pandas/
