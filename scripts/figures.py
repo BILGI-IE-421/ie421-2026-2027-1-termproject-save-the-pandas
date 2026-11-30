@@ -886,9 +886,9 @@ def map_figure(df):
 # --------------------------------------------------
 
 FIGURES = {
-    "fig1_rq1_income_groups.png": fig1_rq1,
-    "fig2_rq2_magnitude_human_losses.png": fig2_rq2_relationship,
-    "fig3_rq3_damage_per_death.png": fig3_rq3_damage_per_death,
+    "fig1_income_groups.png": fig1_rq1,
+    "fig2_magnitude_human_losses.png": fig2_rq2_relationship,
+    "fig3_damage_per_death.png": fig3_rq3_damage_per_death,
     "fig4_trend_tsunami_share.png": fig4_trend_tsunami_share,
 }
 
@@ -906,7 +906,7 @@ def main():
         print(f"[OK] {path.relative_to(ROOT)}")
 
     # interactive figure
-    path = VISUALS_DIR / "interactive_rq3_deaths_vs_damage.html"
+    path = VISUALS_DIR / "interactive_deaths_vs_damage.html"
     path.write_text(interactive_rq3_html(df), encoding="utf-8")
     print(f"[OK] {path.relative_to(ROOT)}")
 
