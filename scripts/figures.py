@@ -4,12 +4,12 @@ figures.py
 Produces every figure used on the site and saves it to visuals/.
 
     Static (PNG)
-      fig1_rq1_income_groups.png            RQ1  comparison   deaths and damage by GDP group
-      fig2_rq2_magnitude_human_losses.png   RQ2  relationship magnitude vs deaths, by tsunami association
-      fig3_rq3_damage_per_death.png         RQ3  distribution damage per reported death, poorer vs richer
+      fig1_income_groups.png            RQ1  comparison   deaths and damage by GDP group
+      fig2_magnitude_human_losses.png   RQ2  relationship magnitude vs deaths, by tsunami association
+      fig3_damage_per_death.png         RQ3  distribution damage per reported death, poorer vs richer
       fig4_trend_tsunami_share.png          RQ2  trend        yearly share of M6.5+ quakes with a tsunami
     Interactive (HTML)
-      interactive_rq3_deaths_vs_damage.html RQ3  deaths vs damage with tsunami filter and magnitude slider
+      interactive_deaths_vs_damage.html RQ3  deaths vs damage with tsunami filter and magnitude slider
     Advanced (HTML)
       map_damage_per_death.html             RQ1-3 world map: damage per death by country + epicentres
 
