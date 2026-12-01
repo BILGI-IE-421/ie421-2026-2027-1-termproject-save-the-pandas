@@ -1,7 +1,11 @@
 # IE 421 - Data Science for Engineers Term Project (Please keep this main title in Readme as it is)
 
-## Who Pays the Price of an Earthquake? Prosperity, Tsunamis and Losses from Significant Earthquakes (1960–2024)
-Earthquakes of similar size can have very different consequences depending on where they strike. This project combines the NOAA/NCEI Significant Earthquake Database (1960–2024) with World Bank GDP per capita (constant 2015 US$) and the US CPI from FRED, which we use to convert damage to 2024 US dollars. Each event is matched to the GDP per capita of the affected country in the year it occurred. We ask three questions. First, how is economic prosperity associated with the loss of lives and with economic damage? Second, within the same half-unit magnitude band, how do losses differ between earthquakes with and without a recorded tsunami association? Third, do higher reported deaths go together with greater economic damage? Because loss figures are highly skewed and many are missing, we rely on medians, Spearman correlations and bootstrap confidence intervals rather than means. We also keep in mind that NOAA lists an event only if it meets at least one significance criterion, and that a blank loss field can mean zero or unknown. Our results describe associations in recorded data, not causal effects, and reporting quality itself varies with country income.
+## Earthquake Impacts: The Role of Economic Prosperity, Tsunamis, and Magnitude (1960–2024)
+Earthquakes of similar magnitude can have very different consequences depending on where they occur. While some events result in significant loss of life, others cause substantial economic damage. These differences highlight the importance of understanding the factors associated with the varying impacts of earthquakes.
+
+This project explores how a country's economic prosperity is associated with earthquake-related loss of life and economic damage, how human and economic losses differ between significant earthquakes with and without a recorded tsunami association within the same half-unit magnitude band, and whether higher reported death tolls are associated with greater economic damage.
+
+Using global earthquake and economic data from 1960 to 2024, we aim to better understand why the impacts of significant earthquakes vary across countries and events.
 
 ## Student Names
 - Avsu Evren (122203065)
@@ -14,15 +18,18 @@ Earthquakes of similar size can have very different consequences depending on wh
 - `downloads/raw/`: Raw files created by `download_data.py`. They are not committed and can be downloaded again at any time.
 - `scripts/download_data.py`: Downloads the NOAA earthquake data, World Bank GDP per capita and FRED CPI into `downloads/raw/`.
 - `scripts/preprocess.py`: Cleans and merges the three raw datasets, converts damage to 2024 US$ with the CPI, and writes `data/cleaned_data.csv`.
-- `scripts/figures.py`: Produces the static figures (Fig. 1–3) in `visuals/` and holds the shared helper functions (medians, bootstrap CIs, Spearman).
+- `scripts/figures.py`: Produces the static, interactive, advanced figures in `visuals/` and holds the shared helper functions (medians, bootstrap CIs, Spearman).
 - `scripts/interactive_figure.py`: Produces the interactive plotly chart `visuals/interactive_damage_per_death.html`.
 - `scripts/eda.ipynb`: Exploratory analysis notebook with the summary tables and statistics behind each figure.
-- `visuals/fig1_rq1_income_groups.png`: RQ1, a comparison of median deaths and damage across GDP per capita quartiles.
-- `visuals/fig2_rq2_magnitude_human_losses.png`: RQ2, the relationship between magnitude band and human losses for events with and without a tsunami association.
-- `visuals/fig3_rq3_damage_per_death.png`: RQ3 × RQ1, the distribution of economic damage per reported death in poorer vs richer countries.
-- `visuals/interactive_damage_per_death.html`: Interactive scatter of damage per reported death against GDP per capita, with a menu to highlight one country's earthquakes.
+- `visuals/fig1_income_groups.png`: RQ1, a comparison of median reported deaths and median economic damage across four GDP per capita quartiles (Q1–Q4).
+- `visuals/fig2_magnitude_tsunami_loss_relationship.png`: RQ2, an exploration of the relationship between earthquake magnitude, tsunami association, and human and economic losses. The visualization compares reported human losses and economic damage across earthquake magnitude bands (5.5–8.5), distinguishing tsunami-associated events from those without a recorded tsunami association. 
+- `visuals/fig3_rq3_damage_per_death.png`: RQ3 × RQ1, the distribution of economic damage per reported death between the poorer and richer halves of countries.
+- `visuals/fig4_trend_tsunami_share.png`: RQ2, a time-series analysis showing the annual percentage of significant earthquakes (magnitude ≥ 6.5) associated with a tsunami between 1960 and 2024.
+- `visuals/interactive_deaths_vs_damage.html`: Interactive RQ3 visualization, a scatter plot exploring the relationship between reported deaths and economic damage. Users can filter earthquakes by tsunami association and adjust the earthquake magnitude range interactively.
+- `visuals/map_damage_per_death.html`: An interactive RQ1 × RQ2 × RQ3 visualization—a country-level map displaying the average economic damage per reported death. Users can interactively explore country-level earthquake data, including reported deaths, economic damage, GDP per capita, and the association with tsunamis.
 - `index.html`: The main webpage for GitHub Pages hosting.
-- `PROPOSAL.md`, `AI_USAGE.md`: Our proposal and our AI usage statement.
+- `PROPOSAL.md`: The project Proposal, outlining the research problem, selected datasets, research questions.
+- `AI_USAGE.md`: AI usage statement.
 - `requirements.txt`: Python libraries the scripts need.
 - `.github/`: The automatic repository check.
 
@@ -32,13 +39,12 @@ pip install -r requirements.txt
 python scripts/download_data.py
 python scripts/preprocess.py
 python scripts/figures.py
-python scripts/interactive_figure.py
 ```
 
 ## Key findings
-1. Earthquakes of similar magnitude (median 5.8–6.2) kill more people in poorer countries (median 9 reported deaths in the poorest GDP quartile vs 3 in the richest) but cause far less recorded damage (about $21M vs $178M).
-2. Per reported death, earthquakes in the richer half of countries cause about 22 times more damage than in the poorer half (median ≈ $20.3M vs ≈ $0.94M; Spearman ρ = 0.61, n = 410). Losses are also very concentrated: just 10 events account for 75% of all reported deaths.
-3. Within the same magnitude band, we found no clear difference in median losses between tsunami-associated and other earthquakes (every bootstrap CI for the difference contains 0). However, tsunami events much less often have a recorded death figure (27% vs 67% in the M6.5–6.9 band), so this comparison rests on few events.
+1. Income and earthquake impacts: Earthquakes in higher-GDP countries show fewer reported deaths but greater reported economic damage than those in lower-GDP countries.
+2. Magnitude, tsunami association, and losses: At comparable earthquake magnitudes, tsunami-associated events do not consistently show higher reported human or economic losses than events without a recorded tsunami association.
+3. Economic damage per reported death: In 410 earthquakes for which reported deaths, economic damage, and GDP were available, the median economic damage per reported death was approximately 22 times higher in the group of wealthier countries compared to the group of poorer countries.
 
 ## Hosting
 The project website is prepared for hosting using GitHub Pages.
