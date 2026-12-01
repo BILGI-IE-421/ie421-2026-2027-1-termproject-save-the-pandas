@@ -1017,7 +1017,7 @@ def map_figure(df):
 
 FIGURES = {
     "fig1_income_groups.png": fig1_rq1,
-    "fig2_magnitude_human_losses.png": fig2_rq2_relationship,
+    "fig2_magnitude_tsunami_loss_relationship.png": fig2_rq2_relationship,
     "fig3_damage_per_death.png": fig3_rq3_damage_per_death,
     "fig4_trend_tsunami_share.png": fig4_trend_tsunami_share,
 }
