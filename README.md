@@ -41,6 +41,8 @@ python scripts/interactive_figure.py
 3. Within the same magnitude band, we found no clear difference in median losses between tsunami-associated and other earthquakes (every bootstrap CI for the difference contains 0). However, tsunami events much less often have a recorded death figure (27% vs 67% in the M6.5–6.9 band), so this comparison rests on few events.
 
 ## Hosting
-The project is hosted using GitHub Pages: https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-save-the-pandas
+The project website is prepared for hosting using GitHub Pages.
+
+Repository: https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-save-the-pandas
 
 Website: https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-save-the-pandas/
