@@ -1,6 +1,6 @@
 # IE 421 - Data Science for Engineers Term Project (Please keep this main title in Readme as it is)
 
-## Earthquake Impacts: The Role of Economic Prosperity, Tsunamis, and Magnitude (1960–2024)
+## Earthquake Impacts: Understanding the Human and Economic Impacts of Earthquakes
 Earthquakes of similar magnitude can have very different consequences depending on where they occur. While some events result in significant loss of life, others cause substantial economic damage. These differences highlight the importance of understanding the factors associated with the varying impacts of earthquakes.
 
 This project explores how a country's economic prosperity is associated with earthquake-related loss of life and economic damage, how human and economic losses differ between significant earthquakes with and without a recorded tsunami association within the same half-unit magnitude band, and whether higher reported death tolls are associated with greater economic damage.
