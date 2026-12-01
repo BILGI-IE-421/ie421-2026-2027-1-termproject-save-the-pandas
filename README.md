@@ -22,11 +22,11 @@ Using global earthquake and economic data from 1960 to 2024, we aim to better un
 - `scripts/interactive_figure.py`: Produces the interactive plotly chart `visuals/interactive_damage_per_death.html`.
 - `scripts/eda.ipynb`: Exploratory analysis notebook with the summary tables and statistics behind each figure.
 - `visuals/fig1_income_groups.png`: RQ1, a comparison of median reported deaths and median economic damage across four GDP per capita quartiles (Q1–Q4).
-- `visuals/fig2_magnitude_tsunami_loss_relationship.png`: RQ2, an exploration of the relationship between earthquake magnitude, tsunami association, and human and economic losses. The visualization compares reported human losses and economic damage across earthquake magnitude bands (5.5–8.5), distinguishing tsunami-associated events from those without a recorded tsunami association. 
-- `visuals/fig3_rq3_damage_per_death.png`: RQ3 × RQ1, the distribution of economic damage per reported death between the poorer and richer halves of countries.
+- `visuals/fig2_magnitude_tsunami_loss_relationship.png`: RQ2, an exploration of the relationship between earthquake magnitude, tsunami association, and human and economic losses. 
+- `visuals/fig3_rq3_damage_per_death.png`: RQ3 - RQ1, the distribution of economic damage per reported death between the poorer and richer halves of countries.
 - `visuals/fig4_trend_tsunami_share.png`: RQ2, a time-series analysis showing the annual percentage of significant earthquakes (magnitude ≥ 6.5) associated with a tsunami between 1960 and 2024.
-- `visuals/interactive_deaths_vs_damage.html`: Interactive RQ3 visualization, a scatter plot exploring the relationship between reported deaths and economic damage. Users can filter earthquakes by tsunami association and adjust the earthquake magnitude range interactively.
-- `visuals/map_damage_per_death.html`: An interactive RQ1 × RQ2 × RQ3 visualization—a country-level map displaying the average economic damage per reported death. Users can interactively explore country-level earthquake data, including reported deaths, economic damage, GDP per capita, and the association with tsunamis.
+- `visuals/interactive_deaths_vs_damage.html`: The interactive RQ3 scatter plot explores the relationship between reported deaths and economic damage, allowing users to filter earthquakes by tsunami association and adjust the magnitude range.
+- `visuals/map_damage_per_death.html`: The interactive RQ1–RQ2-RQ3 country-level map visualizes average economic damage per reported death and allows users to explore country-level data on reported deaths, economic damage, GDP per capita, and tsunami association.
 - `index.html`: The main webpage for GitHub Pages hosting.
 - `PROPOSAL.md`: The project Proposal, outlining the research problem, selected datasets, research questions.
 - `AI_USAGE.md`: AI usage statement.
