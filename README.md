@@ -38,8 +38,8 @@ Using global earthquake and economic data from 1960 to 2024, we aim to better un
 pip install -r requirements.txt
 python scripts/download_data.py
 python scripts/preprocess.py
-python scripts/figures.py
 python -m jupyter nbconvert --to notebook --execute --inplace scripts/eda.ipynb
+python scripts/figures.py
 ```
 
 ## Key findings
