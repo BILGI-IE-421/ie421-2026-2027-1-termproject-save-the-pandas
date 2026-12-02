@@ -1,4 +1,4 @@
-# IE 421 - Data Science for Engineers Term Project (Please keep this main title in Readme as it is)
+# IE 421 - Data Science for Engineers Term Project 
 
 ## Earthquake Impacts: Understanding the Human and Economic Impacts of Earthquakes
 Earthquakes of similar magnitude can have very different consequences depending on where they occur. While some events result in significant loss of life, others cause substantial economic damage. These differences highlight the importance of understanding the factors associated with the varying impacts of earthquakes.
