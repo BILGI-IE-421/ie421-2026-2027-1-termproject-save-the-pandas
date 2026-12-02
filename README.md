@@ -39,6 +39,7 @@ pip install -r requirements.txt
 python scripts/download_data.py
 python scripts/preprocess.py
 python scripts/figures.py
+python -m jupyter nbconvert --to notebook --execute --inplace scripts/eda.ipynb
 ```
 
 ## Key findings
