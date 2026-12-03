@@ -1,6 +1,6 @@
 # IE 421 - Data Science for Engineers Term Project 
 
-## Earthquake Impacts: Understanding the Human and Economic Impacts of Earthquakes
+## One Planet Different Impacts
 Earthquakes of similar magnitude can have very different consequences depending on where they occur. While some events result in significant loss of life, others cause substantial economic damage. These differences highlight the importance of understanding the factors associated with the varying impacts of earthquakes.
 
 This project explores how a country's economic prosperity is associated with earthquake-related loss of life and economic damage, how human and economic losses differ between significant earthquakes with and without a recorded tsunami association within the same half-unit magnitude band, and whether higher reported death tolls are associated with greater economic damage.
@@ -12,28 +12,30 @@ Using global earthquake and economic data from 1960 to 2024, we aim to better un
 - İlke Bakangil (122203050)
 - Yasemin Celiloğlu (122203054)
 
-## Files (Explain each of them with a sentence)
+## Files 
 - `data/cleaned_data.csv`: The cleaned event-level table (one row per earthquake) with magnitude, tsunami flag, deaths, damage in 2024 US$, and the country's GDP per capita in the event year.
 - `data/README.md`: The data card, which describes the three sources, every column, the cleaning steps and the known limitations.
-- `downloads/raw/`: Raw files created by `download_data.py`. They are not committed and can be downloaded again at any time.
+- `downloads/raw/`: A temporary directory created by `download_data.py` to store the original raw datasets locally during preprocessing; it is not included in the repository.
 - `scripts/download_data.py`: Downloads the NOAA earthquake data, World Bank GDP per capita and FRED CPI into `downloads/raw/`.
 - `scripts/preprocess.py`: Cleans and merges the three raw datasets, converts damage to 2024 US$ with the CPI, and writes `data/cleaned_data.csv`.
 - `scripts/figures.py`: Produces the static, interactive, advanced figures in `visuals/` and holds the shared helper functions (medians, bootstrap CIs, Spearman).
 - `scripts/interactive_figure.py`: Produces the interactive plotly chart `visuals/interactive_damage_per_death.html`.
 - `scripts/eda.ipynb`: Exploratory analysis notebook with the summary tables and statistics behind each figure.
-- `visuals/fig1_income_groups.png`: RQ1, a comparison of median reported deaths and median economic damage across four GDP per capita quartiles (Q1–Q4).
-- `visuals/fig2_magnitude_tsunami_loss_relationship.png`: RQ2, an exploration of the relationship between earthquake magnitude, tsunami association, and human and economic losses. 
-- `visuals/fig3_rq3_damage_per_death.png`: RQ3 - RQ1, the distribution of economic damage per reported death between the poorer and richer halves of countries.
-- `visuals/fig4_trend_tsunami_share.png`: RQ2, a time-series analysis showing the annual percentage of significant earthquakes (magnitude ≥ 6.5) associated with a tsunami between 1960 and 2024.
-- `visuals/interactive_deaths_vs_damage.html`: The interactive RQ3 scatter plot explores the relationship between reported deaths and economic damage, allowing users to filter earthquakes by tsunami association and adjust the magnitude range.
-- `visuals/map_damage_per_death.html`: The interactive RQ1–RQ2-RQ3 country-level map visualizes average economic damage per reported death and allows users to explore country-level data on reported deaths, economic damage, GDP per capita, and tsunami association.
+- visuals/: Contains all static and interactive visualizations generated during the analysis, including:
+
+   - fig1_income_groups.png: Compares median reported deaths and median economic damage across four groups based on GDP per capita quartiles (Q1–Q4).
+   - fig2_magnitude_tsunami_loss_relationship.png: Explores the relationship between earthquake magnitude, tsunami association, and human and economic losses.
+   - fig3_rq3_damage_per_death.png: Compares the distribution of economic damage per reported death between lower-income and higher-income country groups.
+   - fig4_trend_tsunami_share.png: Shows the annual percentage of significant earthquakes (magnitude ≥ 6.5) associated with a tsunami between 1960 and 2024.
+   - fig5_interactive_deaths_vs_damage.html: An interactive scatter plot exploring the relationship between reported deaths and economic damage, with filters for tsunami association and earthquake magnitude.
+   - fig6_map_damage_per_death.html: An interactive country-level map visualizing average economic damage per reported death and providing access to country-level information on reported deaths, economic damage, GDP per capita, and tsunami association.
 - `index.html`: The main webpage for GitHub Pages hosting.
 - `PROPOSAL.md`: The project Proposal, outlining the research problem, selected datasets, research questions.
 - `AI_USAGE.md`: AI usage statement.
 - `requirements.txt`: Python libraries the scripts need.
 - `.github/`: The automatic repository check.
 
-## How to run (from the repository root)
+## How to run 
 ```
 pip install -r requirements.txt
 python scripts/download_data.py
