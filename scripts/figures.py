@@ -482,14 +482,16 @@ def fig3_rq3_damage_per_death(df):
     ax.set_xlabel("Economic damage per reported death (2024 US$, log scale)")
     ax.set_ylabel("Share of the group's earthquakes (%)")
     _style(ax)
-    ax.set_title(f"Per reported death, earthquakes in richer countries cause about {ratio:.0f} times "
-                 "more economic damage\nthan earthquakes of similar size in poorer countries",
+    ax.set_title("The same shaking, a different cost: where incomes are lower, earthquakes are measured in lives;\n"
+                 "where they are higher, in property",
                  fontsize=14, fontweight="bold", loc="left")
 
     lower_n = int((d["half"] == "Poorer half").sum())
     higher_n = int((d["half"] == "Richer half").sum())
+    mag_low = d.loc[d["half"] == "Poorer half", "eqMagnitude"].median()
+    mag_high = d.loc[d["half"] == "Richer half", "eqMagnitude"].median()
     fig.text(
-        0.015, -0.055,
+        0.015, 0.0,
         "Note: Economic damage per reported death is calculated as total reported economic damage divided by "
         "reported deaths. This ratio describes the relationship between recorded property losses and reported "
         "fatalities; it does not represent the cost, price, or monetary value of a human life.\n"
@@ -498,11 +500,15 @@ def fig3_rq3_damage_per_death(df):
         f"Only earthquakes with available reported death counts, economic damage figures and World Bank GDP data "
         f"are included (n = {len(d)}). The groups are divided at the median GDP per capita of ${split:,.0f} "
         f"(constant 2015 USD): lower-GDP group (n = {lower_n}) and higher-GDP group (n = {higher_n}).\n"
+        f"Limitation: \"Similar size\" is based only on the median magnitudes of the two groups: M{mag_low:.1f} for "
+        f"earthquakes in the lower-income half and M{mag_high:.1f} for those in the higher-income half. We did not match "
+        "earthquakes of the same magnitude or compare the full magnitude distributions, and we did not account for depth, "
+        "distance to populated areas or population exposure, so earthquakes in the two groups are not similar in every respect.\n"
         "Sources: NOAA Significant Earthquakes, World Bank GDP per Capita, FRED CPI. "
         "Economic damage values are adjusted to 2024 USD.",
         ha="left", va="top", fontsize=8.0, color="#444444", wrap=True
     )
-    fig.subplots_adjust(left=0.08, right=0.98, top=0.82, bottom=0.28)
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.82, bottom=0.13)
     return fig
 
 
