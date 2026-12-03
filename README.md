@@ -1,11 +1,13 @@
 # IE 421 - Data Science for Engineers Term Project 
 
 ## One Planet Different Impacts
-Earthquakes of similar magnitude can have very different consequences depending on where they occur. While some events result in significant loss of life, others cause substantial economic damage. These differences highlight the importance of understanding the factors associated with the varying impacts of earthquakes.
+Earthquakes of similar magnitude can produce very different consequences. Some cause substantial loss of life, while others lead to considerable economic damage. These differences raise an important question: why do earthquake impacts vary across countries and events?
 
-This project explores how a country's economic prosperity is associated with earthquake-related loss of life and economic damage, how human and economic losses differ between significant earthquakes with and without a recorded tsunami association within the same half-unit magnitude band, and whether higher reported death tolls are associated with greater economic damage.
+This project investigates the relationship between earthquake impacts, economic conditions, magnitude, and recorded tsunami association. We combine global earthquake records from NOAA with GDP per capita data from the World Bank and Consumer Price Index data from FRED, covering 1960–2024. The datasets are cleaned and merged at the earthquake-event level, and reported economic damage is adjusted to 2024 US dollars to improve comparability over time.
 
-Using global earthquake and economic data from 1960 to 2024, we aim to better understand why the impacts of significant earthquakes vary across countries and events.
+Our analysis addresses three questions. First, how is a country's GDP per capita associated with reported deaths and economic damage from significant earthquakes? Second, within the same half-unit magnitude bands, how do human and economic losses differ between earthquakes with and without a recorded tsunami association? Third, are higher reported death tolls associated with greater economic damage?
+
+We use exploratory data analysis, statistical comparisons, and static, interactive, and map-based visualizations to communicate our findings. The results highlight differences in reported human and economic impacts while acknowledging limitations in the available records and indicators.
 
 ## Student Names
 - Avsu Evren (122203065)
