@@ -7,7 +7,7 @@ Produces every figure used on the site and saves it to visuals/.
       fig1_rq1_income_groups.png            RQ1  comparison   deaths and damage by GDP group
       fig2_rq2_magnitude_human_losses.png   RQ2  relationship heatmap of human and economic losses by magnitude and tsunami association
       fig3_trend_tsunami_share.png          RQ2  trend        yearly share of M6.5+ quakes with a tsunami
-      fig4_rq3_damage_per_death.png         RQ3  distribution damage per reported death, poorer vs richer
+      fig4_damage_per_death.png         RQ3  distribution damage per reported death, poorer vs richer
       
     Interactive (HTML)
       fig5_interactive_rq3_deaths_vs_damage.html RQ3  deaths vs damage with tsunami filter and magnitude slider
