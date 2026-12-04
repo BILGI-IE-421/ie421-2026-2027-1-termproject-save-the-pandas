@@ -27,8 +27,8 @@ We use exploratory data analysis, statistical comparisons, and static, interacti
 
    - `fig1_income_groups.png`: Compares median reported deaths and median economic damage across four groups based on GDP per capita quartiles (Q1–Q4).
    - `fig2_magnitude_tsunami_loss_relationship.png`: Explores the relationship between earthquake magnitude, tsunami association, and human and economic losses.
-   - `fig3_rq3_damage_per_death.png`: Compares the distribution of economic damage per reported death between lower-income and higher-income country groups.
-   - `fig4_trend_tsunami_share.png`: Shows the annual percentage of significant earthquakes (magnitude ≥ 6.5) associated with a tsunami between 1960 and 2024.
+   - `fig3_trend_tsunami_share.png`: Shows the annual percentage of significant earthquakes (magnitude ≥ 6.5) associated with a tsunami between 1960 and 2024.
+   - `fig4_damage_per_death.png`: Compares the distribution of economic damage per reported death between lower-income and higher-income country groups.
    - `fig5_interactive_deaths_vs_damage.html`: An interactive scatter plot exploring the relationship between reported deaths and economic damage, with filters for tsunami association and earthquake magnitude.
    - `fig6_map_damage_per_death.html`: An interactive country-level map visualizing average economic damage per reported death and providing access to country-level information on reported deaths, economic damage, GDP per capita, and tsunami association.
 - `index.html`: The main webpage for GitHub Pages hosting.
