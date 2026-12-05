@@ -5,7 +5,9 @@ Earthquakes of similar magnitude can leave very different footprints: some are m
 
 We merge 2,635 significant earthquakes from the NOAA database (1960–2024) with country-year GDP per capita from the World Bank and US CPI from FRED, which we use to express damage in 2024 US dollars. We address three questions: how GDP per capita is associated with reported deaths and economic damage; how losses differ between earthquakes with and without a recorded tsunami association within the same half-unit magnitude band; and whether higher reported death tolls go together with greater economic damage.
 
-Because loss figures are heavily skewed and often missing, we rely on medians, Spearman rank correlations and bootstrap confidence intervals rather than means, and we treat blank NOAA fields as missing, not zero. We use exploratory data analysis, statistical comparisons, and static, interactive, and map-based visualizations to communicate our findings. Lower-GDP events show more reported deaths but far less recorded damage; tsunami association shows no consistent difference in losses at comparable magnitudes; and deaths and damage are only moderately correlated (Spearman's ρ = 0.44). The results highlight differences in reported human and economic impacts while acknowledging limitations in the available records and indicators; they describe associations, not causal effects.
+Because loss figures are heavily skewed and often missing, we rely on medians, Spearman rank correlations and bootstrap confidence intervals rather than means, and we treat blank NOAA fields as missing, not zero. We use exploratory data analysis, statistical comparisons, and static, interactive, and map-based visualizations to communicate our findings. 
+
+Lower-GDP earthquakes have more reported deaths but far less recorded damage. Tsunami-associated earthquakes show no consistent difference in losses at similar magnitudes. More deaths go with more damage, but only moderately (Spearman's ρ = 0.44). These results show patterns in the recorded data, not causes, and they should be read with the gaps in the available records in mind.
 
 ## Student Names
 - Avsu Evren (122203065)
@@ -25,9 +27,9 @@ Because loss figures are heavily skewed and often missing, we rely on medians, S
    - `fig1_income_groups.png`: Compares median reported deaths and median economic damage across four groups based on GDP per capita quartiles (Q1–Q4).
    - `fig2_magnitude_tsunami_loss_relationship.png`: Explores the relationship between earthquake magnitude, tsunami association, and human and economic losses.
    - `fig3_trend_tsunami_share.png`: Shows the annual percentage of significant earthquakes (magnitude ≥ 6.5) associated with a tsunami between 1960 and 2024.
-   - `fig4_damage_per_death.png`: Compares the distribution of economic damage per reported death between lower-income and higher-income country groups.
+   - `fig4_damage_per_death.png`: Compares the distribution of economic damage per reported death between lower and higher GDP halves of earthquakes.
    - `fig5_interactive_deaths_vs_damage.html`: An interactive scatter plot exploring the relationship between reported deaths and economic damage, with filters for tsunami association and earthquake magnitude.
-   - `fig6_map_damage_per_death.html`: An interactive country-level map visualizing average economic damage per reported death and providing access to country-level information on reported deaths, economic damage, GDP per capita, and tsunami association.
+   - `fig6_map_damage_per_death.html`: An interactive country-level map visualizing median economic damage per reported death and providing access to country-level information on reported deaths, economic damage, GDP per capita, and tsunami association.
 - `index.html`: The main webpage for GitHub Pages hosting.
 - `PROPOSAL.md`: The project Proposal, outlining the research problem, selected datasets, research questions.
 - `AI_USAGE.md`: AI usage statement.
@@ -46,7 +48,7 @@ python scripts/figures.py
 ## Key findings
 1. Income and earthquake impacts: In the lowest-GDP quarter of earthquakes, the median event has 9 reported deaths and about $21 million of damage; in the highest-GDP quarter, 3 reported deaths and about $178 million (2024 US$). The 95% bootstrap intervals of the two groups do not overlap for either outcome.
 2. Tsunami association and losses: Within half-unit magnitude bands where both groups have at least 10 events, tsunami-associated earthquakes have the higher median in only 1 of 4 bands for deaths and 1 of 3 for damage, so the data show no consistent higher-loss pattern.
-3. **Deaths and economic damage: Across 438 earthquakes with both reported deaths and damage, higher death tolls go together with higher damage only moderately (Spearman's ρ = 0.44), and individual events vary over several orders of magnitude.
+3. Deaths and economic damage: Across 438 earthquakes with both reported deaths and damage, higher death tolls go together with higher damage only moderately (Spearman's ρ = 0.44), and individual events vary over several orders of magnitude.
 4. Economic damage per reported death: Among 410 earthquakes with reported deaths, damage and GDP data, the median recorded damage per reported death is about $0.9 million in the lower-GDP half and about $20 million in the higher-GDP half, at similar median magnitudes (M6.6 and M6.5).
 5. Data coverage: Deaths are blank in NOAA for 1,489 of 2,635 earthquakes and damage for 2,074, so every comparison rests on the subset of events with recorded losses.
 
