@@ -1,13 +1,11 @@
 # IE 421 - Data Science for Engineers Term Project 
 
 ## One Planet Different Impacts
-Earthquakes of similar magnitude can produce very different consequences. Some cause substantial loss of life, while others lead to considerable economic damage. These differences raise an important question: why do earthquake impacts vary across countries and events?
+Earthquakes of similar magnitude can leave very different footprints: some are measured mainly in lives lost, others mainly in economic damage. This project examines how these consequences vary with economic conditions, earthquake magnitude and recorded tsunami association.
 
-This project investigates the relationship between earthquake impacts, economic conditions, magnitude, and recorded tsunami association. We combine global earthquake records from NOAA with GDP per capita data from the World Bank and Consumer Price Index data from FRED, covering 1960–2024. The datasets are cleaned and merged at the earthquake-event level, and reported economic damage is adjusted to 2024 US dollars to improve comparability over time.
+We merge 2,635 significant earthquakes from the NOAA database (1960–2024) with country-year GDP per capita from the World Bank and US CPI from FRED, which we use to express damage in 2024 US dollars. We address three questions: how GDP per capita is associated with reported deaths and economic damage; how losses differ between earthquakes with and without a recorded tsunami association within the same half-unit magnitude band; and whether higher reported death tolls go together with greater economic damage.
 
-Our analysis addresses three questions. First, how is a country's GDP per capita associated with reported deaths and economic damage from significant earthquakes? Second, within the same half-unit magnitude bands, how do human and economic losses differ between earthquakes with and without a recorded tsunami association? Third, are higher reported death tolls associated with greater economic damage?
-
-We use exploratory data analysis, statistical comparisons, and static, interactive, and map-based visualizations to communicate our findings. The results highlight differences in reported human and economic impacts while acknowledging limitations in the available records and indicators.
+Because loss figures are heavily skewed and often missing, we rely on medians, Spearman rank correlations and bootstrap confidence intervals rather than means, and we treat blank NOAA fields as missing, not zero. We use exploratory data analysis, statistical comparisons, and static, interactive, and map-based visualizations to communicate our findings. Lower-GDP events show more reported deaths but far less recorded damage; tsunami association shows no consistent difference in losses at comparable magnitudes; and deaths and damage are only moderately correlated (Spearman's ρ = 0.44). The results highlight differences in reported human and economic impacts while acknowledging limitations in the available records and indicators; they describe associations, not causal effects.
 
 ## Student Names
 - Avsu Evren (122203065)
