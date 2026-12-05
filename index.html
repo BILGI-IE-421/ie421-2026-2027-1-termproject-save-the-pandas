@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An exploratory analysis of human and economic impacts associated with significant earthquakes.">
+  <title>Restless Earth | Save the Pandas</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #596579;
+      --paper: #f5f7fb;
+      --card: #ffffff;
+      --line: #e3e8f0;
+      --blue: #0072B2;
+      --orange: #E69F00;
+      --navy: #102b46;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    .hero {
+      color: white; padding: 76px 24px 68px;
+      background: linear-gradient(120deg, #102b46 0%, #174c70 58%, #1c6680 100%);
+    }
+    .hero-inner, main, footer { max-width: var(--max); margin: 0 auto; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 750; opacity: .82; }
+    h1 { font-size: clamp(2.25rem, 5vw, 3.8rem); line-height: 1.08; margin: 14px 0 18px; max-width: 850px; }
+    .hero p { max-width: 760px; color: #e5edf5; font-size: 1.12rem; margin: 0; }
+    .team { margin-top: 25px; font-size: .9rem; color: #d3e1ed; }
+    nav {
+      background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 5; backdrop-filter: blur(10px);
+    }
+    nav .nav-inner {
+      max-width: var(--max); margin: auto; padding: 0 24px;
+      display: flex; gap: 26px; align-items: center; min-height: 56px; overflow-x: auto;
+    }
+    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 650; white-space: nowrap; }
+    nav a:hover { color: var(--blue); }
+    main { padding: 42px 24px 70px; }
+    .intro { max-width: 850px; margin: 0 0 38px; }
+    .intro h2 { font-size: 1.8rem; margin: 0 0 10px; }
+    .intro p { color: var(--muted); margin: 0; }
+    .section { margin: 34px 0 48px; }
+    .section-head { margin-bottom: 18px; }
+    .kicker { color: var(--blue); text-transform: uppercase; letter-spacing: .12em; font-size: .76rem; font-weight: 800; }
+    h2 { line-height: 1.25; }
+    .section h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin: 7px 0 10px; }
+    .rq { color: var(--muted); font-size: 1.05rem; max-width: 900px; margin: 0; }
+    .figure-card, .text-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(20, 40, 65, .045); overflow: hidden;
+    }
+    .figure-card { padding: 18px 18px 12px; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .embed { display: block; width: 100%; border: 0; border-radius: 10px; background: white; }
+    .embed-interactive { height: 860px; }
+    .embed-map { height: 780px; }
+    .subhead { font-size: 1.15rem; margin: 30px 0 12px; }
+    figcaption { color: var(--muted); font-size: .88rem; padding: 13px 5px 3px; }
+    .source { display: block; margin-top: 5px; color: #43536a; font-weight: 650; }
+    .explanation-grid {
+      display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 18px;
+    }
+    .text-card { padding: 22px 24px; }
+    .text-card h3 { margin: 0 0 9px; font-size: 1.05rem; }
+    .text-card p { margin: 0; color: var(--muted); }
+    .text-card ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+    .text-card li + li { margin-top: 6px; }
+    .caution { border-left: 4px solid var(--orange); }
+    .note {
+      margin-top: 18px; padding: 17px 20px; border-radius: 12px;
+      background: #fff8e9; border: 1px solid #f2dfb6; color: #6d5426;
+    }
+    .note strong { color: #503b16; }
+    .method { margin-top: 54px; }
+    .method h2 { font-size: 1.65rem; margin-bottom: 12px; }
+    .method p { color: var(--muted); max-width: 900px; }
+    .source-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .source-item { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .source-item strong { display: block; margin-bottom: 4px; }
+    .source-item span { color: var(--muted); font-size: .9rem; }
+    footer { padding: 0 24px 36px; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 760px) {
+      .hero { padding: 55px 22px; }
+      main { padding: 30px 16px 55px; }
+      .explanation-grid, .source-list { grid-template-columns: 1fr; }
+      .figure-card { padding: 10px 10px 8px; }
+      .embed-interactive { height: 960px; }
+      .embed-map { height: 520px; }
+      .text-card { padding: 18px; }
+      nav .nav-inner { padding: 0 16px; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">IE 421 · Data Science for Engineers</div>
+      <h1>Restless Earth: Understanding the Human and Economic Impacts of Earthquakes</h1>
+      <p>
+        Earthquakes are natural phenomena, but their consequences are not determined by magnitude alone. Similar earthquakes can produce very different levels of human suffering and economic damage depending on where they occur and which communities they affect. Economic prosperity, the value of exposed assets, and recorded tsunami association may all be related to these differences.
+      </p>
+      <div class="team">Team: Save the Pandas</div>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#overview">Overview</a>
+      <a href="#rq1">GDP groups</a>
+      <a href="#rq2">Magnitude &amp; tsunami</a>
+      <a href="#rq3">Deaths &amp; damage</a>
+      <a href="#map">Global perspective</a>
+      <a href="#conclusion">Conclusion</a>
+      <a href="#ethics">Ethics &amp; limitations</a>
+      <a href="#methodology">Data sources</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="intro" id="overview">
+      <h2>What does the data tell us?</h2>
+      <p>
+        We combine significant earthquake records from NOAA with country-year GDP per capita data from the World Bank and Consumer Price Index data from FRED. Through three research questions, we examine how economic prosperity, tsunami association, and reported deaths relate to the economic consequences of significant earthquakes. The analysis is descriptive and does not establish causation.
+      </p>
+    </section>
+
+    <section class="section" id="rq1">
+      <div class="section-head">
+        <h2>Economic Prosperity and Earthquake Impacts</h2>
+        <div class="kicker">Research Question 1</div>
+        <p class="rq"><em>How is a country's level of economic prosperity associated with earthquake-related loss of lives and economic damage?</em></p>
+        <p class="rq">
+          Earthquake records are grouped into four quartiles according to the
+          corresponding country-year GDP per capita. We compare the median reported
+          deaths and median reported economic damage in each group.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <figure>
+          <img src="visuals/fig1_income_groups.png"
+               alt="Two bar charts comparing median reported deaths and median CPI-adjusted economic damage across four GDP per capita groups, with 95 percent bootstrap intervals.">
+          <figcaption>
+            <span class="source">Sources: NOAA Significant Earthquakes; World Bank GDP per capita; FRED CPI.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>Key finding</h3>
+          <p>
+            The opposing patterns suggest that the human and financial dimensions
+            of earthquake impacts should be considered separately. Greater
+            recorded damage in wealthier settings may partly reflect the higher
+            value and concentration of exposed assets; it should not be read as
+            evidence that those countries necessarily face greater overall risk.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <ul>
+            <li>GDP quartiles are calculated across earthquake records with available GDP data. They are country-year groups, not permanent labels for countries.</li>
+            <li>Only positive reported death and damage values are plotted. Missing or unreported values are not treated as zero; events without an outcome value are excluded from that panel.</li>
+            <li>Damage is adjusted using the US CPI series. This provides a common 2024-dollar reference but does not account for country-specific inflation or differences in asset prices.</li>
+            <li>Economic losses depend on the value and exposure of assets, reporting coverage, and other factors—not only on GDP per capita.</li>
+            <li>Events from the same country may not be independent. The intervals resample earthquake records, not whole countries.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="rq2">
+      <div class="section-head">
+        <h2>Tsunami Association and Earthquake Losses</h2>
+        <div class="kicker">Research Question 2</div>
+        <p class="rq"><em>How do human and economic losses differ between significant earthquakes with and without a recorded tsunami association within the same half-unit magnitude band?</em></p>
+        <p class="rq">
+          We compare median reported deaths and economic damage for earthquakes
+          with and without a recorded NOAA tsunami association within the same
+          0.5-magnitude intervals.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <figure>
+          <img src="visuals/fig2_magnitude_tsunami_loss_relationship.png"
+               alt="Two-panel heatmap comparing median reported deaths and median economic damage for earthquakes with and without a recorded tsunami association across half-unit magnitude bands.">
+          <figcaption>
+            The two panels compare human losses (reported deaths) and economic losses
+            (property damage in 2024 US dollars). Rows distinguish tsunami-associated
+            events from events with no recorded association; columns represent
+            half-unit magnitude bands. Hatched cells indicate fewer than 10 events.
+            <span class="source">Source: NOAA Significant Earthquakes.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>Key finding</h3>
+          <p>
+            Among magnitude bands where both groups meet the minimum sample-size
+            threshold, tsunami-associated earthquakes have the higher median in
+            only 1 of 4 comparable bands for deaths and 1 of 3 for economic damage.
+            The pattern therefore does not support a consistent higher-loss
+            association across magnitude bands.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <ul>
+            <li><strong>Positive reported values only; missing values are not zero:</strong> Only events with tsunami in {0, 1} and a positive reported value (deathsTotal &gt; 0 in Panel A; Total_Damage_2024_USD_Millions &gt; 0 in Panel B) are included. Blank or missing loss fields in NOAA can mean zero or unknown and are not treated as zero, so the panels do not cover all significant earthquakes in the dataset.</li>
+            <li><strong>Small sample sizes and sparse upper bands:</strong> Several cells—especially at higher magnitudes or in the tsunami-associated row—have fewer than 10 reported events (n &lt; 10) and are hatched without a median, while even n &gt;= 10 cells reflect modest sample sizes.</li>
+            <li><strong>Separate log scales across panels:</strong> Panel A (deaths) and Panel B (million 2024 USD) use separate logarithmic colour scales, so colour intensity should not be compared directly across the two panels.</li>
+            <li><strong>"No recorded tsunami association" does not guarantee no tsunami occurred:</strong> Unrecorded tsunamis or reporting differences across countries and time periods can affect group assignment, and loss reporting itself varies by context.</li>
+            <li><strong>Association, not causation:</strong> Higher or lower medians in a given magnitude band describe patterns in recorded data rather than proving that a tsunami association directly caused or prevented losses.</li>
+          </ul>
+        </article>
+      </div>
+
+
+
+      <h3 class="subhead">Trend: how often are significant earthquakes associated with a tsunami?</h3>
+      <div class="figure-card">
+        <figure>
+          <img src="visuals/fig4_trend_tsunami_share.png"
+               alt="Line chart of the yearly share of significant magnitude 6.5 and above earthquakes with a recorded tsunami association, 1960 to 2024, fluctuating around 50 percent.">
+          <figcaption>
+            Each point is the share of significant earthquakes of magnitude 6.5 or
+            above in that year that have a recorded NOAA tsunami association
+            (n = 1,012 earthquakes).
+            <span class="source">Source: NOAA Significant Earthquakes.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>Key finding</h3>
+          <p>
+            The annual share averages 52.6% and fluctuates substantially from
+            year to year, without a clear sustained upward or downward pattern.
+            Large swings should be interpreted in light of the number of
+            qualifying earthquakes recorded in each year.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <ul>
+            <li><strong>Restricted to M6.5+ significant earthquakes:</strong> Only significant earthquakes from 1960–2024 with magnitude at least 6.5 are included; smaller significant earthquakes or minor earthquakes are outside this trend.</li>
+            <li><strong>Annual share depends on yearly event count:</strong> Because percentages are computed within each year, years with a small number of M6.5+ earthquakes can show large jumps from just a few events.</li>
+            <li><strong>Recorded association is not the same as tsunami occurrence or impact:</strong> A recorded tsunami link in NOAA reflects a documented association in the database, not necessarily a devastating tsunami, and lack of a recorded link does not guarantee no tsunami occurred.</li>
+            <li><strong>Trend over time does not imply causation:</strong> Annual fluctuations describe historical recording and seismicity patterns rather than causal mechanisms.</li>
+          </ul>
+        </article>
+      </div>
+
+    </section>
+
+    <section class="section" id="rq3">
+      <div class="section-head">
+        <h2>Human Losses and Economic Damage</h2>
+        <div class="kicker">Research Question 3</div>
+        <p class="rq"><em>Are earthquakes with higher reported loss of lives also associated with greater economic damage?</em></p>
+        <p class="rq">
+          We first compare economic damage per reported death between poorer and
+          richer country groups. We then explore the event-level relationship
+          between reported deaths and economic damage using an interactive scatter plot.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <figure>
+          <img src="visuals/fig3_damage_per_death.png"
+               alt="Two overlapping histograms of economic damage per reported death on a log scale; the richer half of events sits far to the right of the poorer half, with medians of about 20.3 million and 0.94 million US dollars.">
+          <figcaption>
+            Distribution of economic damage per reported death (2024 US$, log scale)
+            for events in the poorer and richer half, split at the median GDP per
+            capita of all events with GDP data ($4,278). Dashed lines mark the
+            medians. n = 410 earthquakes with a reported death toll, a damage figure
+            and World Bank GDP. This ratio is not a value of a human life.
+            <span class="source">Sources: NOAA Significant Earthquakes; World Bank GDP per capita; FRED CPI.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>Interpretation</h3>
+          <p>
+            The distributions overlap, so the difference is not universal across
+            events. Nevertheless, the richer-country distribution is shifted
+            toward higher recorded damage per reported death. This descriptive
+            ratio reflects the composition of recorded losses, not the value of
+            human life.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <ul>
+            <li><strong>Not a value of a human life:</strong> Damage per reported death is simply total reported damage (in 2024 US$) divided by total reported deaths. It describes how recorded losses split between property and lives, not a monetary valuation of human life.</li>
+            <li><strong>Filtered subset (n = 410 out of 2,635 events):</strong> Only earthquakes with a positive reported death count (deathsTotal &gt; 0), positive economic damage (Total_Damage_2024_USD_Millions &gt; 0), and World Bank GDP per capita data are included. Events with missing or zero death/damage figures or missing GDP are excluded.</li>
+            <li><strong>Uneven reporting completeness across income levels:</strong> Economic damage is often reported more completely in higher-income countries, while deaths or damage may be underreported or left blank elsewhere, which can widen the observed gap between the two halves.</li>
+            <li><strong>Event-level GDP split and observational nature:</strong> Events are split at the median GDP per capita across all events with GDP data ($4,278, constant 2015 US$) in the event year, and the comparison reflects recorded associations rather than causal effects.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="subhead">Interactive: reported deaths and economic damage</h3>
+      <div class="figure-card">
+        <figure>
+          <iframe class="embed embed-interactive" src="visuals/interactive_deaths_vs_damage.html"
+                  title="Interactive scatter plot of reported deaths against economic damage, with a tsunami filter and a magnitude range slider"
+                  loading="lazy"></iframe>
+          <figcaption>
+            Each point is one earthquake with a reported death toll and a damage
+            figure (n = 438). Use the menu to filter by tsunami association and the
+            sliders to choose a magnitude range; the trend line, Spearman's ρ and n
+            are recalculated for the selection. Hover over a point for its details.
+            <span class="source">Sources: NOAA Significant Earthquakes; FRED CPI.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>Explore the relationship</h3>
+          <p>
+            Use the tsunami filter to compare recorded association groups and the
+            magnitude slider to focus on selected earthquake sizes. Hover over
+            individual points to inspect event details. The sample size, Spearman's
+            ρ, and fitted trend line update with the selection. Look for changes
+            in the strength and spread of the relationship, while remembering that
+            smaller filtered samples can produce less stable statistics.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <ul>
+            <li><strong>Only events with both positive reported losses (n = 438):</strong> Only earthquakes with deathsTotal &gt; 0, Total_Damage_2024_USD_Millions &gt; 0, valid magnitude, and a known 0/1 tsunami flag are plotted. Missing or zero death/damage values are excluded, so the chart does not represent all significant earthquakes.</li>
+            <li><strong>Wide scatter and noisy sub-selections:</strong> Even when Spearman's ρ = 0.44 across all 438 events indicates a moderate positive monotonic association, points are widely spread across orders of magnitude; narrowing the magnitude slider or tsunami filter can leave small samples where ρ and the log-log line are less stable.</li>
+            <li><strong>Log-log trend line is descriptive, not causal or a correlation slope:</strong> The dashed line is a linear fit in log-log space for the selected points—it does not prove causation, and its slope is not equal to Spearman's rank correlation ρ.</li>
+            <li><strong>Reporting and tsunami caveats:</strong> Reported deaths and 2024-adjusted damage figures are estimates whose completeness can vary by country and era, and "No recorded tsunami association" does not guarantee no tsunami occurred.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="map">
+      <div class="section-head">
+        <div class="kicker">Bringing the questions together</div>
+        <h2>A Global Perspective on Economic Damage per Reported Death</h2>
+        <p class="rq">
+          The map extends the earlier comparisons geographically. Country colour
+          represents the median recorded economic damage per reported death among
+          qualifying earthquake events.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <figure>
+          <iframe class="embed embed-map" src="visuals/map_damage_per_death.html"
+                  title="World map coloured by median economic damage per reported death in each country"
+                  loading="lazy"></iframe>
+          <figcaption>
+            Countries with at least 3 earthquakes that have a reported death toll,
+            a damage figure and World Bank GDP are coloured (30 countries, 410
+            earthquakes). Dark grey: significant earthquakes recorded, but death or
+            damage is blank in NOAA for most. Light grey: no significant earthquake
+            in NOAA, 1960–2024. Hover over a country for its counts.
+            <span class="source">Sources: NOAA Significant Earthquakes; World Bank GDP per capita; FRED CPI.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="explanation-grid">
+        <article class="text-card">
+          <h3>Geographical interpretation</h3>
+          <p>
+            The map highlights substantial variation between countries, extending
+            the income-group pattern observed in RQ1. Turkey's median is about
+            $1.5 million per reported death in the available records. These
+            country-level medians should be interpreted cautiously because the
+            number and completeness of qualifying events differ across countries.
+          </p>
+        </article>
+        <article class="text-card caution">
+          <h3>Limitations to keep in mind</h3>
+          <ul>
+            <li><strong>Only 30 countries (n = 410 events) are coloured:</strong> A country is shaded in purple only if it has at least 3 earthquakes with a positive reported death toll (deathsTotal &gt; 0), positive economic damage (Total_Damage_2024_USD_Millions &gt; 0), and World Bank GDP per capita data. Countries with fewer than 3 usable events appear in grey, and light grey does not mean zero seismic activity—only no listed significant earthquake in NOAA (1960–2024).</li>
+            <li><strong>Heavy missingness and reporting differences:</strong> Many NOAA earthquake records have blank death or damage fields that may mean zero or unknown and are not treated as zero, while economic damage reporting is often more complete in higher-income countries.</li>
+            <li><strong>Country medians and ratio caveats:</strong> Country colours show the median damage per reported death (2024 US$) across qualifying events in that country; this describes how recorded losses split between property and deaths, not a monetary value of a human life, and reflects recorded associations rather than causation.</li>
+            <li><strong>No epicentre points shown here:</strong> Although the map is framed around combining the research questions, epicentre markers are not displayed in this view because latitude and longitude are not included in the current plot.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="conclusion">
+      <div class="section-head">
+        <div class="kicker">Conclusion</div>
+        <h2>Earthquake Magnitude Alone Cannot Explain the Human and Economic Toll</h2>
+      </div>
+      <div class="text-card">
+        <p>
+          Our analysis shows that earthquake impacts are associated with multiple
+          factors, and no single characteristic fully explains the differences in
+          reported losses. Lower-income GDP groups show higher median reported
+          deaths, while richer groups show substantially greater median economic
+          damage. Tsunami association does not consistently correspond to higher
+          losses within comparable magnitude bands. Across 438 earthquakes with
+          positive reported deaths and damage, the interactive analysis indicates
+          a moderate positive association (Spearman's ρ = 0.44), although events
+          vary widely.
+        </p>
+        <p style="margin-top:12px">
+          The approximately 22-fold difference in median economic damage per
+          reported death between poorer and richer groups further illustrates the
+          contrasting economic patterns in the dataset. <strong>Our central finding
+          is that earthquake magnitude alone is not enough to understand disaster
+          impacts.</strong> Economic conditions, asset exposure, and the quality of
+          disaster reporting must also be considered when interpreting the human
+          and economic consequences of earthquakes.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="ethics">
+      <div class="section-head">
+        <div class="kicker">Ethical considerations and limitations</div>
+        <h2>What the Data Can and Cannot Tell Us</h2>
+      </div>
+      <div class="text-card">
+        <h3>Data and methodological limitations</h3>
+        <ul>
+          <li>NOAA records contain missing death and economic-damage values. Missing observations are not automatically treated as zero.</li>
+          <li>Economic damage may be reported more completely in higher-income countries, potentially affecting comparisons between income groups.</li>
+          <li>The analysis covers significant earthquakes recorded by NOAA between 1960 and 2024, not every earthquake that occurred during this period.</li>
+          <li>The absence of a recorded tsunami association does not necessarily mean that no tsunami occurred.</li>
+          <li>GDP per capita does not capture all differences in infrastructure, preparedness, population exposure, or vulnerability.</li>
+          <li>Damage is adjusted to 2024 US dollars using the US CPI, which does not account for country-specific asset prices or inflation.</li>
+          <li>Some magnitude and tsunami comparisons have relatively small samples. Filtered interactive selections can also produce less stable statistics.</li>
+          <li>The analysis is observational and identifies associations rather than causal relationships.</li>
+        </ul>
+        <h3 style="margin-top:22px">Ethical considerations</h3>
+        <p>
+          Human losses should never be reduced to economic figures. Damage per
+          reported death is used only as a descriptive indicator of recorded
+          economic losses relative to reported fatalities; it is not a monetary
+          valuation of human life. Economic indicators cannot measure the full
+          suffering experienced by affected communities.
+        </p>
+        <p style="margin-top:12px">
+          Differences in reporting completeness may create misleading impressions
+          about which countries experience the greatest losses. Our intention is
+          not to rank countries by the value of their losses, but to understand
+          how recorded human and economic consequences differ across earthquake
+          events. All findings should therefore be interpreted with these data
+          limitations in mind.
+        </p>
+      </div>
+    </section>
+
+    <section class="method" id="methodology">
+      <div class="kicker">Methodology</div>
+      <h2>Data sources and overall limitations</h2>
+      <p>
+        The analysis combines 2,635 significant earthquake records from 1960–2024
+        (after removing 31 records missing magnitude). Country names are
+        standardized and matched to World Bank ISO3 codes to merge annual GDP
+        per capita (2,378 events matched), while monthly FRED CPI observations
+        are averaged by year (base year 2024, CPI = 313.69) to express reported
+        damage in 2024 US dollars. Missing loss values (1,489 for deaths and
+        2,074 for damage) are retained as missing rather than converted to zero.
+        Because loss distributions are heavily skewed with substantial
+        missingness, the analysis relies on medians, Spearman rank correlations,
+        and bootstrap confidence intervals rather than means.
+      </p>
+      <div class="source-list">
+        <div class="source-item">
+          <strong>NOAA</strong>
+          <span>Significant Earthquake Database — event characteristics, tsunami association, reported deaths and damage.</span>
+        </div>
+        <div class="source-item">
+          <strong>World Bank</strong>
+          <span>GDP per capita (constant 2015 US$), indicator NY.GDP.PCAP.KD.</span>
+        </div>
+        <div class="source-item">
+          <strong>FRED</strong>
+          <span>CPI for All Urban Consumers: All Items in U.S. City Average (CPIAUCNS), used for the damage adjustment.</span>
+        </div>
+      </div>
+      <p>
+        This is an observational dataset of significant earthquakes meeting NOAA
+        inclusion criteria, not a complete catalogue of all seismic activity.
+        The figures describe associations in the available records rather than
+        causal relationships; further interpretation and ethical caveats are
+        discussed above.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    IE 421 · Save the Pandas · Restless Earth
+  </footer>
+</body>
+</html>
