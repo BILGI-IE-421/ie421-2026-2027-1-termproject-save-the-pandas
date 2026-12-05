@@ -8,7 +8,6 @@ This project uses three datasets: NOAA Significant Earthquakes, World Bank GDP p
 - **License:** Publicly available data provided by the U.S. National Oceanic and Atmospheric Administration (NOAA).
 - **Date accessed:** 18 November 2026
 - **Time range and granularity:** 1960–2024, one row per significant earthquake event.
-- **Inclusion criteria:** NOAA lists an earthquake as significant only if it meets at least one of the following: 10 or more deaths, about $1 million or more in damage, magnitude 7.5 or greater, Modified Mercalli Intensity X or greater, or a generated tsunami. The dataset therefore does not represent all earthquakes, and smaller events without notable losses are not included.
 - **Size:** 2,666 rows × 48 columns (raw); 2,635 rows retained after preprocessing.
 - **Columns used:** `id` (event identifier), `year`, `month`, `day`, `country`, `eqMagnitude` (earthquake magnitude), `tsunamiEventId`, `deathsTotal`, `deathsAmountOrderTotal`, `damageMillionsDollarsTotal`, `damageAmountOrderTotal`.
 - **Known issues:** 31 records have missing earthquake magnitude values and are removed. Some country or geographic labels cannot be matched to World Bank country codes. Death and economic damage information is frequently missing. Missing values do not necessarily indicate that no deaths or damage occurred.
