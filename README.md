@@ -46,9 +46,11 @@ python scripts/figures.py
 ```
 
 ## Key findings
-1. Income and earthquake impacts: Earthquakes in higher-GDP countries show fewer reported deaths but greater reported economic damage than those in lower-GDP countries.
-2. Magnitude, tsunami association, and losses: At comparable earthquake magnitudes, tsunami-associated events do not consistently show higher reported human or economic losses than events without a recorded tsunami association.
-3. Economic damage per reported death: In 410 earthquakes for which reported deaths, economic damage, and GDP were available, the median economic damage per reported death was approximately 22 times higher in the group of wealthier countries compared to the group of poorer countries.
+1. Income and earthquake impacts:** In the lowest-GDP quarter of earthquakes, the median event has 9 reported deaths and about $21 million of damage; in the highest-GDP quarter, 3 reported deaths and about $178 million (2024 US$). The 95% bootstrap intervals of the two groups do not overlap for either outcome.
+2. Tsunami association and losses:** Within half-unit magnitude bands where both groups have at least 10 events, tsunami-associated earthquakes have the higher median in only 1 of 4 bands for deaths and 1 of 3 for damage, so the data show no consistent higher-loss pattern.
+3. **Deaths and economic damage:** Across 438 earthquakes with both reported deaths and damage, higher death tolls go together with higher damage only moderately (Spearman's ρ = 0.44), and individual events vary over several orders of magnitude.
+4. Economic damage per reported death:** Among 410 earthquakes with reported deaths, damage and GDP data, the median recorded damage per reported death is about $0.9 million in the lower-GDP half and about $20 million in the higher-GDP half, at similar median magnitudes (M6.6 and M6.5).
+5. Data coverage:** Deaths are blank in NOAA for 1,489 of 2,635 earthquakes and damage for 2,074, so every comparison rests on the subset of events with recorded losses.
 
 ## Hosting
 The project website is prepared for hosting using GitHub Pages.
