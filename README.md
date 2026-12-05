@@ -20,8 +20,7 @@ We use exploratory data analysis, statistical comparisons, and static, interacti
 - `downloads/raw/`: A temporary directory created by `download_data.py` to store the original raw datasets locally during preprocessing; it is not included in the repository.
 - `scripts/download_data.py`: Downloads the NOAA earthquake data, World Bank GDP per capita and FRED CPI into `downloads/raw/`.
 - `scripts/preprocess.py`: Cleans and merges the three raw datasets, converts damage to 2024 US$ with the CPI, and writes `data/cleaned_data.csv`.
-- `scripts/figures.py`: Produces the static, interactive, advanced figures in `visuals/` and holds the shared helper functions (medians, bootstrap CIs, Spearman).
-- `scripts/interactive_figure.py`: Produces the interactive plotly chart `visuals/interactive_damage_per_death.html`.
+- `scripts/figures.py`: Produces the static, interactive, advanced figures in `visuals/` and holds the shared helper functions (medians, bootstrap CIs, Spearman). 
 - `scripts/eda.ipynb`: Exploratory analysis notebook with the summary tables and statistics behind each figure.
 - `visuals/`: Contains all static and interactive visualizations generated during the analysis, including:
 
