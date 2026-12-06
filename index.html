@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An exploratory analysis of human and economic impacts associated with significant earthquakes.">
+  <title>Restless Earth | Save the Pandas</title>
+  <style>
+
+    :root {
+      --bg: #060d18; --bg2: #09131f; --panel: #0c1a2a; --panel2: #0f2033;
+      --line: rgba(140,175,200,.16); --ink: #e7eff6; --body: #b3c3d0; --muted: #7f95a7;
+      --cyan: #83d8ed; --cyan2: #7ad5e9; --amber: #E69F00; --blue: #0072B2;
+      --col: 720px; --wide: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body { margin: 0; color: var(--body); background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.7; overflow-x: hidden; }
+
+    .hero {
+      min-height: 740px; position: relative; overflow: hidden; color: #f5f8fc;
+      padding: 0 clamp(22px, 5vw, 76px);
+      background:
+        radial-gradient(ellipse at 73% 48%, rgba(16,91,130,.25), transparent 39%),
+        radial-gradient(ellipse at 15% 100%, rgba(20,72,100,.22), transparent 45%),
+        #050b14;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .22;
+      background-image: linear-gradient(rgba(90,140,170,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(90,140,170,.09) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, black, transparent 95%);
+    }
+    .hero-topline, .hero-bottom {
+      max-width: 1440px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+      min-height: 76px; position: relative; z-index: 3;
+    }
+    .brand { color: #e9f3fb; text-decoration: none; font-size: .78rem; font-weight: 800; letter-spacing: .16em; display: flex; align-items: center; gap: 11px; }
+    .brand-mark { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid rgba(115,206,233,.7); border-radius: 50%; color: #76d6ee; font-family: Georgia, serif; font-size: 1.05rem; letter-spacing: 0; }
+    .course-tag { color: #8096a9; font-size: .68rem; letter-spacing: .16em; font-weight: 700; }
+    .hero-layout { max-width: 1320px; min-height: 590px; margin: 0 auto; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 12px; position: relative; }
+    .hero-copy { position: relative; z-index: 2; padding: 26px 0 54px; max-width: 590px; }
+    .eyebrow { color: #83d8ed; text-transform: uppercase; letter-spacing: .2em; font-size: .69rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #71d9eb; box-shadow: 0 0 13px #71d9eb; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(4.3rem, 8vw, 7.8rem); line-height: .88; letter-spacing: -.065em; margin: 27px 0 25px; font-weight: 500; }
+    h1 em { color: #7ad5e9; font-weight: 400; }
+    .hero-lead { color: #edf4f8; font-size: clamp(1.1rem, 1.8vw, 1.42rem); line-height: 1.35; max-width: 480px; margin: 0 0 16px; font-weight: 550; }
+    .hero-description { color: #9aabba; font-size: .96rem; line-height: 1.75; max-width: 500px; margin: 0; }
+    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 30px; flex-wrap: wrap; }
+    .primary-action { color: #04111a; background: #83d8ed; text-decoration: none; font-weight: 800; font-size: .83rem; padding: 13px 18px; border-radius: 3px; display: inline-flex; gap: 25px; align-items: center; transition: transform .2s, background .2s; }
+    .primary-action:hover { transform: translateY(-2px); background: #a0e8f5; }
+    .primary-action span { font-size: 1.1rem; }
+    .team-label { color: #7e92a4; font-size: .78rem; }
+    .team-label strong { color: #dce8f0; font-weight: 700; }
+    .hero-stats { display: flex; gap: clamp(18px, 3vw, 38px); margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(160,190,210,.17); max-width: 530px; }
+    .hero-stats div { display: flex; flex-direction: column; gap: 3px; }
+    .hero-stats strong { color: #edf7fb; font-size: 1.24rem; letter-spacing: -.03em; }
+    .hero-stats span { color: #7e93a5; font-size: .66rem; letter-spacing: .05em; }
+    .globe-stage { min-height: 560px; position: relative; display: grid; place-items: center; perspective: 1000px; }
+    .earth-canvas { width: min(100%, 617px); height: 560px; position: relative; z-index: 1; cursor: grab; touch-action: pan-y; }
+    .earth-canvas:active { cursor: grabbing; }
+    .earth-canvas canvas { display: block; width: 100%; height: 100%; outline: none; }
+    .globe-halo { position: absolute; width: min(76%, 490px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(40,153,197,.19), rgba(12,71,111,.1) 45%, transparent 70%); filter: blur(14px); }
+    .globe-orbit { position: absolute; width: min(91%, 590px); aspect-ratio: 1; border: 1px solid rgba(112,194,224,.13); border-radius: 50%; transform: rotateX(68deg) rotateZ(-24deg); }
+    .orbit-two { width: min(102%, 660px); transform: rotateX(72deg) rotateZ(31deg); border-color: rgba(112,194,224,.08); } 100% { transform: scale(4.3); opacity: 0; } }
+    .globe-caption { position: absolute; right: 2%; bottom: 12%; display: flex; align-items: center; gap: 10px; color: #9ab0bf; font-size: .61rem; letter-spacing: .18em; font-weight: 700; z-index: 2; }
+    .caption-line { display: inline-block; width: 30px; height: 1px; background: #7ad5e9; }
+    .globe-controls { position: absolute; bottom: 3%; left: 50%; transform: translateX(-50%); white-space: nowrap; color: #70899b; font-size: .30rem; letter-spacing: .13em; z-index: 2; }
+    .globe-disclaimer { grid-column: 2; justify-self: center; margin: -22px auto 18px; max-width: 560px; padding: 0 18px; text-align: center; color: #71899a; font-size: .49rem; line-height: 1.45; letter-spacing: .01em; opacity: .88; }
+    .control-dot { padding: 0 9px; color: #7ad5e9; }
+    .hero-bottom { min-height: 62px; border-top: 1px solid rgba(160,190,210,.14); color: #72889a; font-size: .62rem; letter-spacing: .16em; font-weight: 700; }
+    .hero-bottom a { color: #a9c1d0; text-decoration: none; }
+    .hero-bottom a span { color: #7ad5e9; padding-left: 10px; font-size: .9rem; }
+    .fallback-earth { width: min(76vw, 420px); aspect-ratio: 1; border-radius: 50%; margin: auto; background: radial-gradient(circle at 32% 28%, #4da5bb, #155078 42%, #061727 72%); box-shadow: inset -28px -18px 45px #020912, 0 0 55px rgba(45,164,210,.3); }
+    @media (max-width: 900px) {
+      .hero-layout { grid-template-columns: 1fr; padding-top: 20px; }
+      .hero-copy { padding: 34px 0 0; max-width: 700px; }
+      .globe-stage { min-height: 440px; margin-top: -10px; }
+      .earth-canvas { height: 450px; max-width: 560px; }
+      .globe-caption { right: 8%; bottom: 9%; }
+      .hero { min-height: auto; }
+    }
+    @media (max-width: 760px) {
+      .hero { padding: 0 19px; }
+      .hero-topline { min-height: 64px; }
+      .course-tag { font-size: .53rem; letter-spacing: .1em; }
+      .hero-copy { padding-top: 25px; }
+      h1 { font-size: clamp(4rem, 18vw, 6rem); }
+      .hero-stats { gap: 18px; margin-top: 32px; }
+      .hero-stats strong { font-size: 1.05rem; }
+      .hero-stats span { font-size: .57rem; max-width: 90px; }
+      .globe-stage { min-height: 350px; margin: -8px -20px 0; }
+      .earth-canvas { height: 360px; }
+      .globe-caption { bottom: 7%; right: 5%; font-size: .5rem; }
+      .globe-controls { bottom: 0; font-size: .39rem; }
+      .globe-disclaimer { grid-column: 1; margin: -4px auto 18px; font-size: .46rem; }
+      .hero-bottom { min-height: 55px; font-size: .51rem; }
+    }
+
+
+    /* ===== Content pages ===== */
+    nav.site-nav { position: sticky; top: 0; z-index: 20; background: rgba(6,13,24,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+    .nav-inner { max-width: 1320px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); display: flex; align-items: center; gap: 26px; min-height: 54px; overflow-x: auto; scrollbar-width: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-inner a { color: var(--muted); text-decoration: none; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; padding: 6px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .nav-inner a:hover { color: var(--ink); }
+    .nav-inner a.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+
+    main { display: block; }
+    .intro { max-width: var(--col); margin: 0 auto; padding: clamp(70px, 11vw, 130px) 24px clamp(40px, 6vw, 70px); }
+    .intro h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; color: var(--ink); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 34px; }
+    .intro p, .prose p { font-size: 1.1rem; line-height: 1.8; margin: 0 0 1.25em; color: var(--body); }
+    .intro p:first-of-type::first-line { color: var(--ink); }
+    .rule { width: 56px; height: 1px; background: var(--cyan); border: 0; margin: 0 0 30px; }
+
+    .chapter { position: relative; padding: clamp(56px, 8vw, 100px) 0 clamp(30px, 5vw, 56px); border-top: 1px solid var(--line); }
+    .chapter:nth-of-type(even) { background: linear-gradient(180deg, var(--bg2), var(--bg) 70%); }
+    .chapter-head { max-width: var(--col); margin: 0 auto; padding: 0 24px; }
+    .chapter-meta { display: flex; align-items: baseline; gap: 18px; margin-bottom: 18px; }
+    .num { font-family: Georgia, serif; font-size: clamp(3.2rem, 8vw, 5.2rem); line-height: .85; color: transparent; -webkit-text-stroke: 1px rgba(131,216,237,.55); letter-spacing: -.04em; }
+    .kicker { color: var(--cyan); text-transform: uppercase; letter-spacing: .2em; font-size: .66rem; font-weight: 800; }
+    .chapter h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; color: var(--ink); font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 28px; }
+    .prose { max-width: var(--col); margin: 0 auto; padding: 0 24px; }
+
+    .figure-wrap { max-width: var(--wide); margin: clamp(30px, 5vw, 52px) auto 0; padding: 0 clamp(14px, 3vw, 32px); }
+    .figure-card { background: #fff; border-radius: 6px; padding: clamp(10px, 2vw, 22px); box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); }
+    .figure-card figure { margin: 0; }
+    .figure-card img { display: block; width: 100%; height: auto; }
+    .embed { display: block; width: 100%; border: 0; background: #fff; }
+    .embed-interactive { height: 900px; }
+    .embed-map { height: 760px; }
+    .fig-note { max-width: var(--col); margin: 22px auto 0; padding: 0 24px; }
+    .fig-note-inner { border-left: 2px solid var(--cyan); padding: 2px 0 2px 18px; font-size: .92rem; line-height: 1.65; color: var(--muted); }
+    .fig-note-inner b { display: block; color: var(--cyan); text-transform: uppercase; letter-spacing: .16em; font-size: .62rem; font-weight: 800; margin-bottom: 4px; }
+    .bridge { max-width: var(--col); margin: clamp(30px, 5vw, 48px) auto 0; padding: 0 24px; }
+    .bridge p { margin: 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.45; color: var(--ink); }
+    .bridge p::before { content: "↓"; display: block; font-family: Inter, sans-serif; font-style: normal; color: var(--cyan); font-size: 1rem; margin-bottom: 12px; }
+
+    .part-band { max-width: var(--wide); margin: 0 auto; padding: 38px clamp(18px, 3vw, 32px) 0; }
+    .part-band div { display: flex; align-items: center; gap: 16px; color: var(--cyan); text-transform: uppercase; letter-spacing: .2em; font-size: .64rem; font-weight: 800; }
+    .part-band div::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    .closing .prose p { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.6; color: var(--ink); }
+    .limits { background: var(--bg2); }
+    .limits .chapter-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+    .limits-card { max-width: var(--col); margin: 0 auto; padding: 0 24px; }
+    .limits-card ul { margin: 0; padding: 22px 26px 22px 44px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 4px; }
+    .limits-card li { color: var(--body); font-size: .97rem; line-height: 1.65; }
+    .limits-card li + li { margin-top: 12px; }
+    footer.site-footer { border-top: 1px solid var(--line); padding: 34px 24px 46px; text-align: center; color: var(--muted); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; line-height: 2; }
+    footer.site-footer strong { color: var(--ink); font-weight: 700; }
+
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 760px) {
+      .intro p, .prose p { font-size: 1.03rem; }
+      .figure-card { border-radius: 4px; padding: 8px; }
+      .embed-interactive { height: 1000px; }
+      .embed-map { height: 520px; }
+      .nav-inner { gap: 20px; }
+      .chapter-head, .prose, .fig-note, .bridge, .limits-card { padding-left: 18px; padding-right: 18px; }
+      .limits-card ul { padding: 18px 18px 18px 34px; }
+    }
+    /* ===== Chapter layout: figure left, explanation right ===== */
+    @media (min-width: 761px) {
+      .chapter:not(.closing):not(.limits) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .chapter:not(.closing):not(.limits) .chapter-head {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: var(--wide);
+        margin: 0 auto 28px;
+        padding: 0 clamp(14px, 3vw, 32px);
+      }
+      .chapter:not(.closing):not(.limits) > .figure-wrap {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0 clamp(14px, 1.5vw, 20px) 0 clamp(14px, 3vw, 32px);
+      }
+      .chapter:not(.closing):not(.limits) > .fig-note {
+        grid-column: 1;
+        grid-row: 3;
+        width: 100%;
+        max-width: none;
+        margin: 16px 0 0;
+        padding: 0 clamp(14px, 1.5vw, 20px) 0 clamp(14px, 3vw, 32px);
+      }
+      .chapter:not(.closing):not(.limits) > .prose {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0 clamp(14px, 3vw, 32px) 0 clamp(14px, 1.5vw, 20px);
+      }
+      .chapter:not(.closing):not(.limits) > .bridge {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: var(--wide);
+        margin: 34px auto 0;
+        padding: 0 clamp(14px, 3vw, 32px);
+      }
+      .chapter:not(.closing):not(.limits) .chapter-meta .kicker {
+        display: none;
+      }
+      .chapter:not(.closing):not(.limits) .chapter-meta {
+        margin-bottom: 14px;
+      }
+    }
+    @media (max-width: 760px) {
+      .chapter:not(.closing):not(.limits) .chapter-meta .kicker {
+        display: none;
+      }
+    }
+
+    /* ===== Subtle cinematic motion ===== */
+    .progress {
+      box-shadow: 0 0 10px rgba(131,216,237,.42);
+      transition: width .12s linear;
+    }
+    .nav-inner a {
+      transition: color .28s ease, border-color .28s ease, opacity .28s ease;
+    }
+    .chapter-head .num {
+      transition: color .5s ease, -webkit-text-stroke-color .5s ease;
+    }
+    .chapter-head h2 {
+      position: relative;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .chapter-head h2::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 1px;
+      margin-top: 17px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .85s cubic-bezier(.2,.7,.2,1) .18s;
+    }
+    .chapter-head.reveal.in h2::after {
+      transform: scaleX(1);
+    }
+    .chapter-head.reveal.in .num {
+      color: rgba(131,216,237,.08);
+      -webkit-text-stroke-color: rgba(131,216,237,.8);
+    }
+    .figure-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease;
+      will-change: transform;
+    }
+    .figure-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border: 1px solid rgba(131,216,237,0);
+      border-radius: inherit;
+      transition: border-color .4s ease;
+    }
+    .figure-card img {
+      transition: transform .65s cubic-bezier(.2,.7,.2,1);
+      transform-origin: center;
+    }
+    .bridge p::before {
+      transition: transform .35s ease, text-shadow .35s ease;
+    }
+    .bridge.reveal.in p::before {
+      text-shadow: 0 0 12px rgba(131,216,237,.5);
+    }
+    .globe-stage {
+      will-change: transform, opacity;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .figure-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 38px 85px rgba(0,0,0,.52), 0 0 24px rgba(60,170,205,.10), 0 0 0 1px rgba(131,216,237,.12);
+      }
+      .figure-card:hover::after {
+        border-color: rgba(131,216,237,.18);
+      }
+      .figure-card:hover img {
+        transform: scale(1.012);
+      }
+      .bridge:hover p::before {
+        transform: translateY(4px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .figure-card, .figure-card img, .chapter-head h2::after, .nav-inner a, .progress, .globe-stage {
+        transition: none !important;
+        transform: none !important;
+      }
+      .globe-stage { opacity: 1 !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Cover page (unchanged) -->
+  <header class="hero">
+    <div class="hero-topline">
+      <a class="brand" href="#top" aria-label="Restless Earth home"><span class="brand-mark">R</span> RESTLESS EARTH</a>
+      <span class="course-tag">IE 421 · DATA SCIENCE FOR ENGINEERS</span>
+    </div>
+    <div class="hero-layout" id="top">
+      <div class="hero-copy">
+        
+        <h1>One Planet<br><em>Different Impacts</em></h1>
+        <p class="hero-lead">Understanding the human and economic impacts of earthquakes.</p>
+        <p class="hero-description">
+          Earthquakes are natural phenomena, but their consequences are not determined by magnitude alone.
+          Explore how economic conditions, tsunami association and reported losses shape the story behind
+          significant earthquakes.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#overview">Uncover the Story <span aria-hidden="true">↘</span></a>
+          <span class="team-label">A project by <strong>Save the Pandas</strong></span>
+        </div>
+        
+      </div>
+      <div class="globe-stage" aria-label="Decorative interactive Earth globe">
+        <div class="globe-orbit orbit-one"></div>
+        <div class="globe-orbit orbit-two"></div>
+        <div class="globe-halo"></div>
+        <div id="earth-canvas" class="earth-canvas"></div>
+        <div class="globe-controls"><span>DRAG TO ROTATE</span><span class="control-dot">·</span><span>SCROLL TO ZOOM</span></div>
+      </div>
+      <p class="globe-disclaimer">Note: The 3D globe and glowing markers are illustrative only and do not represent actual earthquake locations or real-time data.</p>
+    </div>
+    <div class="hero-bottom"><span>NOAA · WORLD BANK · FRED</span><a href="#overview">SCROLL TO DISCOVER <span>↓</span></a></div>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
+      <a href="#overview">Overview</a><a href="#same-quake">Same Quake</a><a href="#tsunami-effect">Tsunami Effect</a><a href="#one-in-two">One in Two</a><a href="#impacts-diverge">Impacts Diverge</a><a href="#explore">Explore</a><a href="#lay-of-the-land">Lay of the Land</a><a href="#closing">Closing</a><a href="#limitations">Limitations</a>
+    </div><div class="progress" id="progress"></div></nav>
+  <main>
+    <section class="intro" id="overview">
+      <h2 class="reveal">One Planet, Different Impacts</h2><hr class="rule">
+      <div class="prose" style="padding:0;max-width:none">
+      <p class="reveal">When describing an earthquake, we usually begin with its magnitude. By the following day, however, the questions have changed: How many people lost their lives? How many buildings were damaged? Which areas were hit hardest? The answers to these questions often differ considerably, even for earthquakes of the same magnitude.</p>
+      <p class="reveal">In the analysis below, we examine records of significant earthquakes between 1960 and 2024 in relation to countries’ income levels and whether a tsunami was associated with the event. The first half of the story follows a single line of inquiry. In the second half, you will be able to explore the data through your own questions.</p>
+      </div>
+    </section>
+    <div class="part-band"><div>Part I · A single line of inquiry</div></div>
+<section class="chapter" id="same-quake">
+      <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">01</span><span class="kicker">Income and impact</span></div><h2>Same Quake, Different Realities</h2></div>
+<div class="prose reveal"><p>When we divide countries into four equal groups according to their income per capita, the recorded impact of earthquakes follows two distinct patterns. In the lowest-income group, the typical earthquake has a higher reported death toll. In the highest-income group, reported economic damage is greater.</p><p>It is difficult to attribute this pattern to a single cause. Factors such as the earthquake resistance of buildings, access to healthcare and rescue services, and the density of buildings and infrastructure in affected areas may all play a role. Even so, the pattern is consistent: as income rises, reported fatalities tend to decrease, while reported economic damage tends to increase.</p></div>
+<div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig1_income_groups.png" alt="Two bar charts of median reported deaths and median reported economic damage across four GDP per capita groups, from poorest to richest. Deaths fall from 9 to 3; damage rises from about 21 to 178 million US dollars." loading="lazy"></figure></div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Median reported fatalities are 9 in the lowest-income group and 3 in the highest-income group. Median reported economic damage is approximately US$21 million and US$178 million (2024 dollars), respectively.</div></div>
+<div class="bridge reveal"><p>Is income alone responsible for this difference, or do the characteristics of the earthquakes themselves tell us something more?</p></div>
+</section>
+<section class="chapter" id="tsunami-effect">
+      <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">02</span><span class="kicker">Magnitude held constant</span></div><h2>The Tsunami Effect</h2></div>
+<div class="prose reveal"><p>A tsunami is often considered one of the most feared consequences of an earthquake. Yet when we hold magnitude constant and compare events associated with a tsunami with those that are not, the expected distinction does not clearly emerge. Across most comparable magnitude bands, tsunami-associated events do not show higher fatalities or greater economic damage. The difference stands out only within a particular magnitude range.</p><p>This does not mean that tsunamis are unimportant. Rather, it suggests that when magnitude is held constant, a tsunami association recorded in the data does not, on its own, explain the severity of an event. Factors such as coastal population density, early warning systems, and the condition of buildings may be at least as influential as the label itself.</p></div>
+<div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig2_magnitude_tsunami_loss_relationship.png" alt="Two heatmaps comparing median reported deaths and median reported economic damage for tsunami-associated and non-associated earthquakes across half-unit magnitude bands from 5.5 to 8.5." loading="lazy"></figure></div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Among the four magnitude bands that can be compared for fatalities and the three that can be compared for economic damage, the tsunami-associated group has a higher median in only one band in each case. The most notable range is magnitude 6.5–7.0.</div></div>
+<div class="bridge reveal"><p>If a tsunami association alone is not decisive, how often do we encounter it in the first place?</p></div>
+</section>
+<section class="chapter" id="one-in-two">
+      <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">03</span><span class="kicker">How common is the tsunami link?</span></div><h2>One in Two: The Tsunami Connection</h2></div>
+<div class="prose reveal"><p>Looking at earthquakes of magnitude 6.5 and above, the annual share of events associated with a tsunami fluctuates considerably. In some years, this share rises noticeably; in others, it falls. Over the course of 65 years, the pattern is defined less by a sustained upward or downward trend than by these fluctuations.</p><p>The overall picture, however, is more stable: roughly half of major earthquakes are associated with a tsunami. It is therefore more realistic to view tsunamis not as a separate category of disaster, but as a frequently occurring dimension of major earthquakes.</p></div>
+<div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig3_trend_tsunami_share.png" alt="Line chart of the yearly percentage of magnitude 6.5 and above earthquakes associated with a tsunami, 1960 to 2024, fluctuating widely around an average of 52.6 percent." loading="lazy"></figure></div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>1,012 earthquakes with a magnitude of 6.5 or higher. The annual average share of tsunami-associated events is 52.6%. In the highest years, the share exceeds 80%; in the lowest, it falls below 20%.</div></div>
+<div class="bridge reveal"><p>If tsunamis are a common component, where should we look to understand the differences between countries? Perhaps examining how the two types of records—fatalities and economic damage—are distributed relative to one another can offer a clue.</p></div>
+</section>
+<section class="chapter" id="impacts-diverge">
+      <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">04</span><span class="kicker">Two kinds of records, side by side</span></div><h2>Where Impacts Diverge</h2></div>
+<div class="prose reveal"><p>So far, we have examined fatalities and economic damage separately. Here, we bring them together on a single scale by looking at the ratio of reported economic damage to the number of reported fatalities. This ratio is a descriptive measure of how the two types of records are distributed. It should not be interpreted as the value of a human life.</p><p>When we divide countries into two groups at the median income level, the two distributions overlap to some extent, but also show a marked shift. In the lower-income half, this ratio is concentrated at lower values; in the higher-income half, it is substantially higher. The overlap matters: not every event follows this pattern. It is a tendency, not a rule. Yet its direction is consistent with the first chart: in higher-income countries, recorded impacts are more concentrated on damage to buildings and property, while in lower-income countries, they are more concentrated on loss of life.</p></div>
+<div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig4_damage_per_death.png" alt="Overlapping histograms of the ratio of reported economic damage to reported deaths on a log scale. The higher-income half sits to the right of the lower-income half, with medians of about 20.3 million and 940 thousand US dollars." loading="lazy"></figure></div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>The median ratio is approximately US$940,000 in the lower-income half and US$20.3 million in the higher-income half (2024 dollars). The ratio is calculated by dividing total reported damage by the total number of reported fatalities. The median magnitudes of the two groups are similar: M6.6 and M6.5, respectively.</div></div>
+<div class="bridge reveal"><p>The pattern is clear at the aggregate level. But does the same clarity hold when we look at individual events?</p></div>
+</section>
+<div class="part-band"><div>Part II · Your turn to explore</div></div>
+<section class="chapter" id="explore">
+      <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">05</span><span class="kicker">Interactive · events</span></div><h2>Explore the Data, One Quake at a Time</h2></div>
+<div class="prose reveal"><p>In the chart below, each point represents an earthquake. The horizontal axis shows reported fatalities, while the vertical axis shows economic damage. The overall trend is upward: as reported fatalities increase, reported damage also tends to rise. But the points are widely dispersed. Two earthquakes with similar reported death tolls can differ substantially in the amount of damage recorded.</p><p>Now it is your turn. Select only events associated with a tsunami, then look at those without a recorded association. Narrow the magnitude range and observe how the distribution of points changes. Hover over a point to see the country, year, and magnitude.</p></div>
+<div class="figure-wrap reveal"><div class="figure-card"><figure><iframe class="embed embed-interactive" src="visuals/fig5_interactive_deaths_vs_damage.html" title="Interactive scatter plot of reported deaths against economic damage, with a tsunami filter and a magnitude range slider" loading="lazy"></iframe></figure></div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Spearman’s ρ = 0.44, n = 438. The value is recalculated according to the selected range. Blue: tsunami-associated. Orange: no recorded association.</div></div>
+<div class="bridge reveal"><p>Does this variation at the event level translate into a broader pattern at the country level?</p></div>
+</section>
+<section class="chapter" id="lay-of-the-land">
+      <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">06</span><span class="kicker">Interactive · countries</span></div><h2>The Lay of the Land</h2></div>
+<div class="prose reveal"><p>The map colors countries according to the median ratio of reported economic damage to reported fatalities. Darker shades indicate a higher ratio, while lighter shades indicate a lower one. Higher-income countries generally appear toward the darker end of the scale, while lower-income countries tend to appear toward the lighter end. The divide we have traced step by step also becomes visible across the map.</p><p>The grey areas are just as telling as the colored ones. Earthquakes have occurred in these countries too, but information on fatalities or economic damage is often left unreported. Hover over a country to explore how many earthquakes have been recorded, how many include reported damage and fatality figures, the median GDP per capita, and the share of tsunami-associated events.</p></div>
+<div class="figure-wrap reveal"><div class="figure-card"><figure><iframe class="embed embed-map" src="visuals/fig6_map_damage_per_death.html" title="World map colored by the median ratio of reported economic damage to reported fatalities in each country" loading="lazy"></iframe></figure></div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>The 30 colored countries each have at least three events with reported fatalities, reported damage, and income data (n = 410). In the 86 grey countries, fewer than three events meet these criteria. Examples of the median ratio of reported damage to reported fatalities: Afghanistan US$79,000; Nepal US$350,000; the United States US$65.0 million; and Japan US$66.8 million (2024 dollars).</div></div>
+</section>
+<section class="chapter closing" id="closing">
+      <div class="chapter-head reveal"><div class="chapter-meta"><span class="kicker">The story in brief</span></div><h2>Closing</h2></div>
+      <div class="prose reveal"><p>The pattern we have followed throughout this analysis can be summed up as follows: earthquake magnitude tells only part of the story. As income levels rise, reported fatalities tend to decrease, while reported economic damage tends to increase. Tsunamis are a frequent companion to major earthquakes, but they do not determine the severity of an event on their own. The variation we see at both the country and event levels is also a reminder that these are tendencies, not absolute rules.</p></div>
+    </section>
+<section class="chapter limits" id="limitations">
+      <div class="chapter-head reveal"><div class="chapter-meta"><span class="kicker">Read with care</span></div><h2>Limitations and Ethical Considerations</h2></div>
+      <div class="limits-card reveal"><ul>
+        <li>The ratio of economic damage to reported fatalities describes the distribution of two types of records. It does not represent the monetary value or equivalent of a human life.</li>
+        <li>Reported fatalities do not account for injuries, displacement, or long-term consequences.</li>
+        <li>This analysis is descriptive. The relationships between income, tsunami association, and losses do not establish causality.</li>
+        <li>Fatality information is missing from 1,489 of the 2,635 records, while damage information is missing from 2,074 records. Missing values have not been treated as zero. Differences in the extent of missing data across income groups may have affected the comparisons.</li>
+        <li>The phrase “no recorded tsunami association” does not necessarily mean that no tsunami occurred.</li>
+        <li>Magnitude comparisons are based on magnitude bands and medians. Earthquake depth, distance from populated areas, and population exposure have not been taken into account.</li>
+        <li>Damage values have been adjusted to 2024 US dollars using the US Consumer Price Index (CPI). Country-specific inflation is not reflected.</li>
+        <li>The charts are based on different subsets of the data (for example, 410 and 438 events); their figures should not be compared directly.</li>
+        <li>Only countries with at least three usable events are colored on the map. Medians based on a small number of events can be strongly influenced by individual major earthquakes.</li>
+      </ul></div>
+    </section>
+  </main>
+  <footer class="site-footer">Sources: NOAA Significant Earthquakes · World Bank GDP per capita · FRED CPI<br><strong>IE 421</strong> · Save the Pandas · Restless Earth</footer>
+
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+    const host = document.getElementById("earth-canvas");
+    if (host) {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.z = 4.2; // Standard opening size (no initial zoom).
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.setClearColor(0x000000, 0);
+      host.appendChild(renderer.domElement);
+
+      const globe = new THREE.Group();
+      scene.add(globe);
+
+      const loader = new THREE.TextureLoader();
+      const pulseMarkers = [];
+      loader.setCrossOrigin("anonymous");
+      loader.load(
+        "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
+        texture => {
+          texture.colorSpace = THREE.SRGBColorSpace;
+          const earth = new THREE.Mesh(
+            new THREE.SphereGeometry(1, 96, 96),
+            new THREE.MeshPhongMaterial({ map: texture, shininess: 9, specular: new THREE.Color(0x18394b) })
+          );
+          globe.add(earth);
+
+          // Geographic pulse markers are children of the globe, so they rotate with the Earth.
+          const addPulseMarker = (latitude, longitude, phase = 0, size = 1, speed = 0.72) => {
+            const lat = THREE.MathUtils.degToRad(latitude);
+            const lon = THREE.MathUtils.degToRad(longitude);
+            const normal = new THREE.Vector3(
+              Math.cos(lat) * Math.sin(lon),
+              Math.sin(lat),
+              Math.cos(lat) * Math.cos(lon)
+            ).normalize();
+
+            const marker = new THREE.Group();
+            marker.position.copy(normal).multiplyScalar(1.014);
+            marker.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+
+            const core = new THREE.Mesh(
+              new THREE.SphereGeometry(0.009 * size, 16, 16),
+              new THREE.MeshBasicMaterial({ color: 0xb8f7ff })
+            );
+            marker.add(core);
+
+            const ringMaterial = new THREE.MeshBasicMaterial({
+              color: 0x75e6f5, transparent: true, opacity: 0.9,
+              depthWrite: false, side: THREE.DoubleSide
+            });
+            const ring = new THREE.Mesh(
+              new THREE.TorusGeometry(0.019 * size, 0.0022 * size, 8, 48),
+              ringMaterial
+            );
+            marker.add(ring);
+            globe.add(marker);
+            pulseMarkers.push({ ring, material: ringMaterial, phase, speed, size });
+          };
+
+          // Decorative locations only; these are not plotted earthquake coordinates.
+          // Varied marker sizes and pulse speeds create a more organic global pattern.
+          addPulseMarker(24, -35, 0.00, 1.35, 0.62);
+          addPulseMarker(-8, 72, 0.21, 0.82, 0.88);
+          addPulseMarker(48, 132, 0.43, 1.10, 0.70);
+          addPulseMarker(5, -112, 0.64, 0.72, 0.95);
+          addPulseMarker(-38, -68, 0.12, 1.22, 0.66);
+          addPulseMarker(62, -18, 0.36, 0.90, 0.82);
+          addPulseMarker(-22, 145, 0.57, 1.45, 0.58);
+          addPulseMarker(15, 108, 0.78, 0.76, 0.92);
+          addPulseMarker(-52, 32, 0.29, 1.05, 0.74);
+          addPulseMarker(35, 48, 0.51, 0.88, 0.86);
+          addPulseMarker(2, 12, 0.09, 1.30, 0.64);
+          addPulseMarker(-12, -145, 0.70, 0.95, 0.80);
+          addPulseMarker(55, 175, 0.47, 0.78, 0.90);
+          addPulseMarker(-30, 95, 0.83, 1.16, 0.68);
+          addPulseMarker(72, -95, 0.16, 0.84, 0.84);
+
+          const cloudTexture = loader.load("https://threejs.org/examples/textures/planets/earth_clouds_1024.png");
+          const clouds = new THREE.Mesh(
+            new THREE.SphereGeometry(1.008, 96, 96),
+            new THREE.MeshLambertMaterial({ map: cloudTexture, transparent: true, opacity: 0.13, depthWrite: false })
+          );
+          globe.add(clouds);
+          globe.userData.clouds = clouds;
+
+          const atmosphere = new THREE.Mesh(
+            new THREE.SphereGeometry(1.045, 96, 96),
+            new THREE.MeshBasicMaterial({ color: 0x42b9e8, side: THREE.BackSide, transparent: true, opacity: 0.13 })
+          );
+          globe.add(atmosphere);
+        },
+        undefined,
+        () => {
+          host.classList.add("globe-fallback");
+          host.innerHTML = '<div class="fallback-earth" aria-label="Earth illustration"></div>';
+        }
+      );
+
+      scene.add(new THREE.AmbientLight(0x8baec4, 1.15));
+      const keyLight = new THREE.DirectionalLight(0xe5f6ff, 2.35);
+      keyLight.position.set(-3, 2, 4);
+      scene.add(keyLight);
+      const rimLight = new THREE.PointLight(0x168fc4, 1.5, 8);
+      rimLight.position.set(2, -1, -2);
+      scene.add(rimLight);
+
+      let dragging = false, previousX = 0, previousY = 0;
+      let targetRotationY = -0.52, targetRotationX = 0.12;
+      let zoom = 4.2; // Match the camera's initial distance to prevent zoom animation.
+      const pointerDown = e => { dragging = true; previousX = e.clientX; previousY = e.clientY; host.setPointerCapture?.(e.pointerId); };
+      const pointerMove = e => {
+        if (!dragging) return;
+        const dx = e.clientX - previousX, dy = e.clientY - previousY;
+        targetRotationY += dx * 0.006;
+        targetRotationX = Math.max(-0.65, Math.min(0.65, targetRotationX + dy * 0.004));
+        previousX = e.clientX; previousY = e.clientY;
+      };
+      const pointerUp = () => { dragging = false; };
+      host.addEventListener("pointerdown", pointerDown);
+      host.addEventListener("pointermove", pointerMove);
+      host.addEventListener("pointerup", pointerUp);
+      host.addEventListener("pointercancel", pointerUp);
+      host.addEventListener("wheel", e => {
+        e.preventDefault();
+        zoom = Math.max(2.65, Math.min(4.2, zoom + e.deltaY * 0.002));
+      }, { passive: false });
+
+      const resize = () => {
+        const width = Math.max(1, host.clientWidth);
+        const height = Math.max(1, host.clientHeight);
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      };
+      new ResizeObserver(resize).observe(host);
+      resize();
+
+      const animate = () => {
+        requestAnimationFrame(animate);
+        if (!dragging) targetRotationY += 0.0023625;
+        globe.rotation.y += (targetRotationY - globe.rotation.y) * 0.055;
+        globe.rotation.x += (targetRotationX - globe.rotation.x) * 0.055;
+        if (globe.userData.clouds) globe.userData.clouds.rotation.y += 0.00012;
+        const pulseTime = performance.now() * 0.001;
+        pulseMarkers.forEach(({ ring, material, phase, speed, size }) => {
+          const cycle = (pulseTime * speed + phase) % 1;
+          const scale = 0.7 + cycle * (2.7 + size * 0.45);
+          ring.scale.setScalar(scale);
+          material.opacity = Math.max(0, 0.88 * (1 - cycle));
+        });
+        camera.position.z += (zoom - camera.position.z) * 0.08;
+        renderer.render(scene, camera);
+      };
+      animate();
+    }
+  </script>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var bar = document.getElementById('progress');
+      var links = [].slice.call(document.querySelectorAll('.nav-inner a'));
+      var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      function onScroll() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+        var cur = -1, y = window.scrollY + window.innerHeight * 0.35;
+        targets.forEach(function (t, i) { if (t && t.offsetTop <= y) cur = i; });
+        links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+        if (cur > -1 && links[cur].scrollIntoView && links[cur].parentNode.scrollWidth > links[cur].parentNode.clientWidth) {
+          var p = links[cur].parentNode; p.scrollLeft = links[cur].offsetLeft - p.clientWidth / 2 + links[cur].clientWidth / 2;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll); onScroll();
+      var items = [].slice.call(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        items.forEach(function (el) { io.observe(el); });
+      } else { items.forEach(function (el) { el.classList.add('in'); }); }
+    })();
+  </script>
+
+  <script>
+    // Gentle hero parallax: the globe recedes as the reader enters the story.
+    (function () {
+      var hero = document.querySelector('.hero');
+      var globe = document.querySelector('.globe-stage');
+      if (!hero || !globe || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var ticking = false;
+      function updateHeroMotion() {
+        var scrollY = window.scrollY || window.pageYOffset;
+        var heroHeight = hero.offsetHeight || 1;
+        var progress = Math.min(scrollY / heroHeight, 1);
+        globe.style.transform = 'translate3d(0,' + (progress * 52) + 'px,0)';
+        globe.style.opacity = String(1 - progress * 0.28);
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeroMotion);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateHeroMotion();
+    })();
+  </script>
+
+</body>
+</html>
