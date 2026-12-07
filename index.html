@@ -129,7 +129,7 @@
     .prose { max-width: var(--col); margin: 0 auto; padding: 0 24px; }
 
     .figure-wrap { max-width: var(--wide); margin: clamp(30px, 5vw, 52px) auto 0; padding: 0 clamp(14px, 3vw, 32px); }
-    .figure-card { background: #fff; border-radius: 6px; padding: clamp(10px, 2vw, 22px); box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); }
+    .figure-card { background: #fff; border-radius: 6px; padding: clamp(8px, 1.4vw, 16px); box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); }
     .figure-card figure { margin: 0; }
     .figure-card img { display: block; width: 100%; height: auto; }
     .embed { display: block; width: 100%; border: 0; background: #fff; }
@@ -172,7 +172,7 @@
     @media (min-width: 761px) {
       .chapter:not(.closing):not(.limits) {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
         column-gap: clamp(24px, 4vw, 56px);
         align-items: start;
       }
@@ -440,7 +440,7 @@
       #explore > .chapter-head, #lay-of-the-land > .chapter-head { margin-bottom: 28px; }
       #explore > .prose, #lay-of-the-land > .prose { margin-top: 0; margin-bottom: 0; }
       #explore > .figure-wrap, #lay-of-the-land > .figure-wrap {
-        width: auto; max-width: var(--wide); margin: clamp(30px, 5vw, 52px) auto 0; padding: 0 clamp(14px, 3vw, 32px);
+        width: auto; max-width: 1220px; margin: clamp(30px, 5vw, 52px) auto 0; padding: 0 clamp(14px, 2.4vw, 28px);
       }
       #explore > .fig-note, #lay-of-the-land > .fig-note { margin-top: 22px; margin-bottom: 0; }
       #explore > .bridge, #lay-of-the-land > .bridge {
@@ -561,14 +561,14 @@
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">01</span><span class="kicker">Income and impact</span></div><h2>Same Quake, Different Realities</h2></div>
 <div class="prose reveal"><p>When we divide countries into four equal groups according to their GDP per capita, the recorded impact of earthquakes follows two distinct patterns. In the lowest-income group, the typical earthquake has a higher reported death toll. In the highest-income group, reported economic damage is greater.</p><p>It is difficult to attribute this pattern to a single cause. Factors such as the earthquake resistance of buildings, access to healthcare and rescue services, and the density of buildings and infrastructure in affected areas may all play a role. Even so, the pattern is consistent: <span class="hl">as income rises, reported fatalities tend to decrease, while reported economic damage tends to increase</span>.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig1_income_groups.png" alt="Two bar charts of median reported deaths and median reported economic damage across four GDP per capita groups, from poorest to richest. Deaths fall from 9 to 3; damage rises from about 21 to 178 million US dollars." loading="lazy"></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Median reported fatalities are 9 in the lowest-income group and 3 in the highest-income group. Median reported economic damage is approximately US$21 million and US$178 million (2024 dollars), respectively.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Lower-income countries show higher median reported fatalities, while higher-income countries show higher median reported economic damage.</div></div>
 <div class="bridge reveal"><p>Is income alone responsible for this difference, or do the characteristics of the earthquakes themselves tell us something more?</p></div>
 </section>
 <section class="chapter" id="tsunami-effect">
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">02</span><span class="kicker">Magnitude held constant</span></div><h2>The Tsunami Effect</h2></div>
 <div class="prose reveal"><p>A tsunami is often considered one of the most feared consequences of an earthquake. Yet when we hold magnitude constant and compare events associated with a tsunami with those that are not, the expected distinction does not clearly emerge. Across most comparable magnitude bands, tsunami-associated events do not show higher fatalities or greater economic damage. The difference stands out only within a particular magnitude range.</p><p>This does not mean that tsunamis are unimportant. Rather, it suggests that when magnitude is held constant, a tsunami association recorded in the data does not, on its own, explain the severity of an event. Factors such as coastal population density, early warning systems, and the condition of buildings may be at least as influential as the label itself.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig2_magnitude_tsunami_loss_relationship.png" alt="Two heatmaps comparing median reported deaths and median reported economic damage for tsunami-associated and non-associated earthquakes across half-unit magnitude bands from 5.5 to 8.5." loading="lazy"></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Among the four magnitude bands that can be compared for fatalities and the three that can be compared for economic damage, the tsunami-associated group has a higher median in only one band in each case. The most notable range is magnitude 6.5–7.0.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Tsunami-associated earthquakes do not consistently show higher median human or economic impacts across magnitude groups.</div></div>
 <div class="bridge reveal"><p>If a tsunami association alone is not decisive, how often do we encounter it in the first place?</p></div>
 <div class="tsunami-wave" aria-hidden="true"></div>
 </section>
@@ -576,14 +576,14 @@
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">03</span><span class="kicker">How common is the tsunami link?</span></div><h2>One in Two: The Tsunami Connection</h2></div>
 <div class="prose reveal"><p>Looking at earthquakes of magnitude 6.5 and above, the annual share of events associated with a tsunami fluctuates considerably. In some years, this share rises noticeably; in others, it falls. Over the course of 65 years, the pattern is defined less by a sustained upward or downward trend than by these fluctuations.</p><p>The overall picture, however, is more stable: <span class="hl">roughly half of major earthquakes are associated with a tsunami</span>. It is therefore more realistic to view tsunamis not as a separate category of disaster, but as a frequently occurring dimension of major earthquakes.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig3_trend_tsunami_share.png" alt="Line chart of the yearly percentage of magnitude 6.5 and above earthquakes associated with a tsunami, 1960 to 2024, fluctuating widely around an average of 52.6 percent." loading="lazy"></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>1,012 earthquakes with a magnitude of 6.5 or higher. The annual average share of tsunami-associated events is 52.6%. In the highest years, the share exceeds 80%; in the lowest, it falls below 20%.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>On average, 52.6% of significant earthquakes in the dataset were associated with tsunamis, although the annual share varied widely.</div></div>
 <div class="bridge reveal"><p>If tsunamis are a common component, where should we look to understand the differences between countries? Perhaps examining how the two types of records—fatalities and economic damage—are distributed relative to one another can offer a clue.</p></div>
 </section>
 <section class="chapter" id="impacts-diverge">
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">04</span><span class="kicker">Two kinds of records, side by side</span></div><h2>Where Impacts Diverge</h2></div>
 <div class="prose reveal"><p>So far, we have examined fatalities and economic damage separately. Here, we bring them together on a single scale by looking at the ratio of reported economic damage to the number of reported fatalities. This ratio is a descriptive measure of how the two types of records are distributed. It should not be interpreted as the value of a human life.</p><p>When we divide countries into two groups at the median income level, the two distributions overlap to some extent, but also show a marked shift. In the lower-income half, this ratio is concentrated at lower values; in the higher-income half, it is substantially higher. The overlap matters: not every event follows this pattern. It is a tendency, not a rule. Yet its direction is consistent with the first chart: in higher-income countries, recorded impacts are more concentrated on damage to buildings and property, while in lower-income countries, they are more concentrated on loss of life.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig4_damage_per_death.png" alt="Overlapping histograms of the ratio of reported economic damage to reported deaths on a log scale. The higher-income half sits to the right of the lower-income half, with medians of about 20.3 million and 940 thousand US dollars." loading="lazy"></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>The median ratio is approximately US$940,000 in the lower-income half and US$20.3 million in the higher-income half (2024 dollars). The ratio is calculated by dividing total reported damage by the total number of reported fatalities. The median magnitudes of the two groups are similar: M6.6 and M6.5, respectively.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>The median reported damage-to-fatality ratio is substantially higher in the higher-income group, despite similar median earthquake magnitudes.</div></div>
 <div class="bridge reveal"><p>The pattern is clear at the aggregate level. But does the same clarity hold when we look at individual events?</p></div>
 </section>
 <div class="part-band"><div>Part II · Your turn to explore</div></div>
@@ -591,14 +591,14 @@
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">05</span><span class="kicker">Interactive · events</span></div><h2>Explore the Data, One Quake at a Time</h2></div>
 <div class="prose reveal"><p>In the chart below, each point represents an earthquake. The horizontal axis shows reported fatalities, while the vertical axis shows economic damage. The overall trend is upward: as reported fatalities increase, reported damage also tends to rise. But the points are widely dispersed. Two earthquakes with similar reported death tolls can differ substantially in the amount of damage recorded.</p><p>Now it is your turn. Select only events associated with a tsunami, then look at those without a recorded association. Narrow the magnitude range and observe how the distribution of points changes. Hover over a point to see the country, year, and magnitude.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><iframe class="embed embed-interactive" src="visuals/fig5_interactive_deaths_vs_damage.html" title="Interactive scatter plot of reported deaths against economic damage, with a tsunami filter and a magnitude range slider" loading="lazy"></iframe></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Spearman’s ρ = 0.44, n = 438. The value is recalculated according to the selected range. Blue: tsunami-associated. Orange: no recorded association.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>The interactive data show a moderate positive association between reported fatalities and economic damage (Spearman’s ρ = 0.44).</div></div>
 <div class="bridge reveal"><p>Does this variation at the event level translate into a broader pattern at the country level?</p></div>
 </section>
 <section class="chapter" id="lay-of-the-land">
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">06</span><span class="kicker">Interactive · countries</span></div><h2>The Lay of the Land</h2></div>
 <div class="prose reveal"><p>The map colors countries according to the median ratio of reported economic damage to reported fatalities. Darker shades indicate a higher ratio, while lighter shades indicate a lower one. Higher-income countries generally appear toward the darker end of the scale, while lower-income countries tend to appear toward the lighter end. The divide we have traced step by step also becomes visible across the map.</p><p>The grey areas are just as telling as the colored ones. Earthquakes have occurred in these countries too, but information on fatalities or economic damage is often left unreported. Hover over a country to explore how many earthquakes have been recorded, how many include reported damage and fatality figures, the median GDP per capita, and the share of tsunami-associated events.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><iframe class="embed embed-map" src="visuals/fig6_map_damage_per_death.html" title="World map colored by the median ratio of reported economic damage to reported fatalities in each country" loading="lazy"></iframe></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>The 30 colored countries each have at least three events with reported fatalities, reported damage, and income data (n = 410). In the 86 grey countries, fewer than three events meet these criteria. Examples of the median ratio of reported damage to reported fatalities: Afghanistan US$79,000; Nepal US$350,000; the United States US$65.0 million; and Japan US$66.8 million (2024 dollars).</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>The reported balance between economic damage and fatalities varies considerably from country to country.</div></div>
 </section>
 <section class="chapter closing" id="closing">
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="kicker">The story in brief</span></div><h2>Closing</h2></div>
