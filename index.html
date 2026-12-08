@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="An exploratory analysis of human and economic impacts associated with significant earthquakes.">
   <title>Restless Earth | Save the Pandas</title>
+  <meta property="og:site_name" content="Restless Earth">
+  <meta property="og:title" content="Restless Earth">
+  <meta property="og:description" content="An exploratory analysis of human and economic impacts associated with significant earthquakes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-save-the-pandas/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Restless Earth">
   <style>
 
     :root {
@@ -133,6 +140,8 @@
     .figure-card figure { margin: 0; }
     .figure-card img { display: block; width: 100%; height: auto; }
     .embed { display: block; width: 100%; border: 0; background: #fff; }
+    .figure-card:has(.embed-map) { background: transparent !important; box-shadow: none !important; }
+    .embed-map { background: transparent; }
     .embed-interactive { height: 900px; }
     .embed-map { height: 760px; }
     .fig-note { max-width: var(--col); margin: 22px auto 0; padding: 0 24px; }
@@ -500,12 +509,11 @@
 
     /* ===== Figures: white chart backgrounds blended into the dark page ===== */
     .figure-card { background: var(--bg); }
-
     .figure-card img,
     .figure-card .embed:not(.embed-map) {
     background: transparent;
-    filter: invert(1) hue-rotate(180deg) saturate(1.15) brightness(.96);
-    mix-blend-mode: screen;
+      filter: invert(1) hue-rotate(180deg) saturate(1.15) brightness(.96);
+      mix-blend-mode: screen;
     }
   </style>
 </head>
@@ -584,7 +592,7 @@
 <div class="prose reveal"><p>Looking at earthquakes of magnitude 6.5 and above, the annual share of events associated with a tsunami fluctuates considerably. In some years, this share rises noticeably; in others, it falls. Over the course of 65 years, the pattern is defined less by a sustained upward or downward trend than by these fluctuations.</p><p>The overall picture, however, is more stable: <span class="hl">roughly half of major earthquakes are associated with a tsunami</span>. It is therefore more realistic to view tsunamis not as a separate category of disaster, but as a frequently occurring dimension of major earthquakes.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig3_trend_tsunami_share.png" alt="Line chart of the yearly percentage of magnitude 6.5 and above earthquakes associated with a tsunami, 1960 to 2024, fluctuating widely around an average of 52.6 percent." loading="lazy"></figure></div></div>
 <div class="fig-note reveal"><div class="fig-note-inner"><b>Key Takeaway</b>On average, 52.6% of significant earthquakes in the dataset were associated with tsunamis, although the annual share varied widely.</div></div>
-<div class="bridge reveal"><p>If tsunamis are a common component, where should we look to understand the differences between countries? Perhaps examining how the two types of records (fatalities and economic damage) are distributed relative to one another can offer a clue.</p></div>
+<div class="bridge reveal"><p>If tsunamis are a common component, where should we look to understand the differences between countries? Perhaps examining how the two types of records—fatalities and economic damage—are distributed relative to one another can offer a clue.</p></div>
 </section>
 <section class="chapter" id="impacts-diverge">
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">04</span><span class="kicker">Two kinds of records, side by side</span></div><h2>Where Impacts Diverge</h2></div>
@@ -1144,6 +1152,31 @@
         }
       }, { passive: true });
       updateHeroMotion();
+    })();
+  </script>
+
+  <script>
+    // Map figure: make the Plotly page inside the iframe transparent and its text light (same-origin only).
+    (function () {
+      var frame = document.querySelector('iframe.embed-map');
+      if (!frame) return;
+      var C = '#e7eff6', T = 'rgba(0,0,0,0)';
+      function restyleMap() {
+        try {
+          var w = frame.contentWindow, d = frame.contentDocument;
+          var gd = d && d.querySelector('.plotly-graph-div');
+          if (!w || !w.Plotly || !gd) return;
+          d.documentElement.style.background = d.body.style.background = 'transparent';
+          var lay = { paper_bgcolor: T, plot_bgcolor: T, 'font.color': C, 'title.font.color': C,
+            'geo.bgcolor': T,
+            'coloraxis.colorbar.tickfont.color': C, 'coloraxis.colorbar.title.font.color': C };
+          (gd.layout.annotations || []).forEach(function (a, i) { lay['annotations[' + i + '].font.color'] = C; });
+          w.Plotly.relayout(gd, lay);
+          w.Plotly.restyle(gd, { 'colorbar.tickfont.color': C, 'colorbar.title.font.color': C });
+        } catch (e) { /* cross-origin (e.g. opened as a local file): leave the map as it is */ }
+      }
+      frame.addEventListener('load', restyleMap);
+      if (frame.contentDocument && frame.contentDocument.readyState === 'complete') restyleMap();
     })();
   </script>
 
