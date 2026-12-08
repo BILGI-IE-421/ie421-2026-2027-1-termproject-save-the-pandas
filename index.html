@@ -5,13 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="An exploratory analysis of human and economic impacts associated with significant earthquakes.">
   <title>Restless Earth | Save the Pandas</title>
-  <meta property="og:site_name" content="Restless Earth">
-  <meta property="og:title" content="Restless Earth">
-  <meta property="og:description" content="An exploratory analysis of human and economic impacts associated with significant earthquakes.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-save-the-pandas/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Restless Earth">
   <style>
 
     :root {
@@ -136,12 +129,10 @@
     .prose { max-width: var(--col); margin: 0 auto; padding: 0 24px; }
 
     .figure-wrap { max-width: var(--wide); margin: clamp(30px, 5vw, 52px) auto 0; padding: 0 clamp(14px, 3vw, 32px); }
-    .figure-card { background: #fff; border-radius: 6px; padding: clamp(8px, 1.4vw, 16px); box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); }
+    .figure-card { background: #fff; border-radius: 6px; padding: clamp(10px, 2vw, 22px); box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); }
     .figure-card figure { margin: 0; }
     .figure-card img { display: block; width: 100%; height: auto; }
     .embed { display: block; width: 100%; border: 0; background: #fff; }
-    .figure-card:has(.embed-map) { background: transparent !important; box-shadow: none !important; }
-    .embed-map { background: transparent; }
     .embed-interactive { height: 900px; }
     .embed-map { height: 760px; }
     .fig-note { max-width: var(--col); margin: 22px auto 0; padding: 0 24px; }
@@ -162,12 +153,6 @@
     .limits-card ul { margin: 0; padding: 22px 26px 22px 44px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 4px; }
     .limits-card li { color: var(--body); font-size: .97rem; line-height: 1.65; }
     .limits-card li + li { margin-top: 12px; }
-    .repo-cta { max-width: var(--col); margin: 0 auto; padding: 0 24px; text-align: center; }
-    .repo-cta p { color: var(--body); margin: 0 0 22px; }
-    #repository { display: block; text-align: center; }
-    #repository .chapter-head { text-align: left; }
-    #repository .repo-cta { grid-column: auto; grid-row: auto; width: auto; max-width: var(--col); margin: 0 auto; padding: 0 24px; }
-    .refs-card a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
     footer.site-footer { border-top: 1px solid var(--line); padding: 34px 24px 46px; text-align: center; color: var(--muted); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; line-height: 2; }
     footer.site-footer strong { color: var(--ink); font-weight: 700; }
 
@@ -187,7 +172,7 @@
     @media (min-width: 761px) {
       .chapter:not(.closing):not(.limits) {
         display: grid;
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         column-gap: clamp(24px, 4vw, 56px);
         align-items: start;
       }
@@ -455,7 +440,7 @@
       #explore > .chapter-head, #lay-of-the-land > .chapter-head { margin-bottom: 28px; }
       #explore > .prose, #lay-of-the-land > .prose { margin-top: 0; margin-bottom: 0; }
       #explore > .figure-wrap, #lay-of-the-land > .figure-wrap {
-        width: auto; max-width: 1220px; margin: clamp(30px, 5vw, 52px) auto 0; padding: 0 clamp(14px, 2.4vw, 28px);
+        width: auto; max-width: var(--wide); margin: clamp(30px, 5vw, 52px) auto 0; padding: 0 clamp(14px, 3vw, 32px);
       }
       #explore > .fig-note, #lay-of-the-land > .fig-note { margin-top: 22px; margin-bottom: 0; }
       #explore > .bridge, #lay-of-the-land > .bridge {
@@ -509,11 +494,61 @@
 
     /* ===== Figures: white chart backgrounds blended into the dark page ===== */
     .figure-card { background: var(--bg); }
-    .figure-card img,
-    .figure-card .embed:not(.embed-map) {
-    background: transparent;
+    .figure-card img, .figure-card .embed {
+      background: transparent;
       filter: invert(1) hue-rotate(180deg) saturate(1.15) brightness(.96);
       mix-blend-mode: screen;
+    }
+
+    /* ===== Full-screen viewing for the first four static figures ===== */
+    #same-quake .figure-card img,
+    #tsunami-effect .figure-card img,
+    #one-in-two .figure-card img,
+    #impacts-diverge .figure-card img { cursor: zoom-in; }
+
+    .figure-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4vh 4vw;
+      background: rgba(2, 7, 14, .96);
+      cursor: zoom-out;
+    }
+    .figure-lightbox.is-open { display: flex; }
+    .figure-lightbox img {
+      display: block;
+      max-width: 92vw;
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: default;
+      filter: none;
+      mix-blend-mode: normal;
+      box-shadow: 0 18px 70px rgba(0,0,0,.55);
+    }
+    .figure-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 50%;
+      background: rgba(8,18,30,.8);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .figure-lightbox-close:hover { background: rgba(131,216,237,.2); }
+    @media (max-width: 760px) {
+      .figure-lightbox { padding: 3vh 3vw; }
+      .figure-lightbox img { max-width: 94vw; max-height: 88vh; }
+      .figure-lightbox-close { top: 10px; right: 12px; }
     }
   </style>
 </head>
@@ -541,6 +576,7 @@
         </p>
         <div class="hero-actions">
           <a class="primary-action" href="#overview">Uncover the Story <span aria-hidden="true">↘</span></a>
+          <span class="team-label">A project by <strong>Save the Pandas</strong></span>
         </div>
         <div class="hero-stats">
           <div><strong data-count="2635" data-format="comma">0</strong><span>EARTHQUAKE RECORDS</span></div>
@@ -576,14 +612,14 @@
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">01</span><span class="kicker">Income and impact</span></div><h2>Same Quake, Different Realities</h2></div>
 <div class="prose reveal"><p>When we divide countries into four equal groups according to their GDP per capita, the recorded impact of earthquakes follows two distinct patterns. In the lowest-income group, the typical earthquake has a higher reported death toll. In the highest-income group, reported economic damage is greater.</p><p>It is difficult to attribute this pattern to a single cause. Factors such as the earthquake resistance of buildings, access to healthcare and rescue services, and the density of buildings and infrastructure in affected areas may all play a role. Even so, the pattern is consistent: <span class="hl">as income rises, reported fatalities tend to decrease, while reported economic damage tends to increase</span>.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig1_income_groups.png" alt="Two bar charts of median reported deaths and median reported economic damage across four GDP per capita groups, from poorest to richest. Deaths fall from 9 to 3; damage rises from about 21 to 178 million US dollars." loading="lazy"></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Key Takeaway</b>Lower-income countries show higher median reported fatalities, while higher-income countries show higher median reported economic damage.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Median reported fatalities are 9 in the lowest-income group and 3 in the highest-income group. Median reported economic damage is approximately US$21 million and US$178 million (2024 dollars), respectively.</div></div>
 <div class="bridge reveal"><p>Is income alone responsible for this difference, or do the characteristics of the earthquakes themselves tell us something more?</p></div>
 </section>
 <section class="chapter" id="tsunami-effect">
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">02</span><span class="kicker">Magnitude held constant</span></div><h2>The Tsunami Effect</h2></div>
 <div class="prose reveal"><p>A tsunami is often considered one of the most feared consequences of an earthquake. Yet when we hold magnitude constant and compare events associated with a tsunami with those that are not, the expected distinction does not clearly emerge. Across most comparable magnitude bands, tsunami-associated events do not show higher fatalities or greater economic damage. The difference stands out only within a particular magnitude range.</p><p>This does not mean that tsunamis are unimportant. Rather, it suggests that when magnitude is held constant, a tsunami association recorded in the data does not, on its own, explain the severity of an event. Factors such as coastal population density, early warning systems, and the condition of buildings may be at least as influential as the label itself.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig2_magnitude_tsunami_loss_relationship.png" alt="Two heatmaps comparing median reported deaths and median reported economic damage for tsunami-associated and non-associated earthquakes across half-unit magnitude bands from 5.5 to 8.5." loading="lazy"></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Key Takeaway</b>Tsunami-associated earthquakes do not consistently show higher median human or economic impacts across magnitude groups.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Among the four magnitude bands that can be compared for fatalities and the three that can be compared for economic damage, the tsunami-associated group has a higher median in only one band in each case. The most notable range is magnitude 6.5–7.0.</div></div>
 <div class="bridge reveal"><p>If a tsunami association alone is not decisive, how often do we encounter it in the first place?</p></div>
 <div class="tsunami-wave" aria-hidden="true"></div>
 </section>
@@ -591,14 +627,14 @@
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">03</span><span class="kicker">How common is the tsunami link?</span></div><h2>One in Two: The Tsunami Connection</h2></div>
 <div class="prose reveal"><p>Looking at earthquakes of magnitude 6.5 and above, the annual share of events associated with a tsunami fluctuates considerably. In some years, this share rises noticeably; in others, it falls. Over the course of 65 years, the pattern is defined less by a sustained upward or downward trend than by these fluctuations.</p><p>The overall picture, however, is more stable: <span class="hl">roughly half of major earthquakes are associated with a tsunami</span>. It is therefore more realistic to view tsunamis not as a separate category of disaster, but as a frequently occurring dimension of major earthquakes.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig3_trend_tsunami_share.png" alt="Line chart of the yearly percentage of magnitude 6.5 and above earthquakes associated with a tsunami, 1960 to 2024, fluctuating widely around an average of 52.6 percent." loading="lazy"></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Key Takeaway</b>On average, 52.6% of significant earthquakes in the dataset were associated with tsunamis, although the annual share varied widely.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>1,012 earthquakes with a magnitude of 6.5 or higher. The annual average share of tsunami-associated events is 52.6%. In the highest years, the share exceeds 80%; in the lowest, it falls below 20%.</div></div>
 <div class="bridge reveal"><p>If tsunamis are a common component, where should we look to understand the differences between countries? Perhaps examining how the two types of records—fatalities and economic damage—are distributed relative to one another can offer a clue.</p></div>
 </section>
 <section class="chapter" id="impacts-diverge">
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">04</span><span class="kicker">Two kinds of records, side by side</span></div><h2>Where Impacts Diverge</h2></div>
 <div class="prose reveal"><p>So far, we have examined fatalities and economic damage separately. Here, we bring them together on a single scale by looking at the ratio of reported economic damage to the number of reported fatalities. This ratio is a descriptive measure of how the two types of records are distributed. It should not be interpreted as the value of a human life.</p><p>When we divide countries into two groups at the median income level, the two distributions overlap to some extent, but also show a marked shift. In the lower-income half, this ratio is concentrated at lower values; in the higher-income half, it is substantially higher. The overlap matters: not every event follows this pattern. It is a tendency, not a rule. Yet its direction is consistent with the first chart: in higher-income countries, recorded impacts are more concentrated on damage to buildings and property, while in lower-income countries, they are more concentrated on loss of life.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><img src="visuals/fig4_damage_per_death.png" alt="Overlapping histograms of the ratio of reported economic damage to reported deaths on a log scale. The higher-income half sits to the right of the lower-income half, with medians of about 20.3 million and 940 thousand US dollars." loading="lazy"></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Key Takeaway</b>The median reported damage-to-fatality ratio is substantially higher in the higher-income group, despite similar median earthquake magnitudes.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>The median ratio is approximately US$940,000 in the lower-income half and US$20.3 million in the higher-income half (2024 dollars). The ratio is calculated by dividing total reported damage by the total number of reported fatalities. The median magnitudes of the two groups are similar: M6.6 and M6.5, respectively.</div></div>
 <div class="bridge reveal"><p>The pattern is clear at the aggregate level. But does the same clarity hold when we look at individual events?</p></div>
 </section>
 <div class="part-band"><div>Part II · Your turn to explore</div></div>
@@ -606,14 +642,14 @@
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">05</span><span class="kicker">Interactive · events</span></div><h2>Explore the Data, One Quake at a Time</h2></div>
 <div class="prose reveal"><p>In the chart below, each point represents an earthquake. The horizontal axis shows reported fatalities, while the vertical axis shows economic damage. The overall trend is upward: as reported fatalities increase, reported damage also tends to rise. But the points are widely dispersed. Two earthquakes with similar reported death tolls can differ substantially in the amount of damage recorded.</p><p>Now it is your turn. Select only events associated with a tsunami, then look at those without a recorded association. Narrow the magnitude range and observe how the distribution of points changes. Hover over a point to see the country, year, and magnitude.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><iframe class="embed embed-interactive" src="visuals/fig5_interactive_deaths_vs_damage.html" title="Interactive scatter plot of reported deaths against economic damage, with a tsunami filter and a magnitude range slider" loading="lazy"></iframe></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Key Takeaway</b>The interactive data show a moderate positive association between reported fatalities and economic damage (Spearman’s ρ = 0.44).</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>Spearman’s ρ = 0.44, n = 438. The value is recalculated according to the selected range. Blue: tsunami-associated. Orange: no recorded association.</div></div>
 <div class="bridge reveal"><p>Does this variation at the event level translate into a broader pattern at the country level?</p></div>
 </section>
 <section class="chapter" id="lay-of-the-land">
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="num">06</span><span class="kicker">Interactive · countries</span></div><h2>The Lay of the Land</h2></div>
 <div class="prose reveal"><p>The map colors countries according to the median ratio of reported economic damage to reported fatalities. Darker shades indicate a higher ratio, while lighter shades indicate a lower one. Higher-income countries generally appear toward the darker end of the scale, while lower-income countries tend to appear toward the lighter end. The divide we have traced step by step also becomes visible across the map.</p><p>The grey areas are just as telling as the colored ones. Earthquakes have occurred in these countries too, but information on fatalities or economic damage is often left unreported. Hover over a country to explore how many earthquakes have been recorded, how many include reported damage and fatality figures, the median GDP per capita, and the share of tsunami-associated events.</p></div>
 <div class="figure-wrap reveal"><div class="figure-card"><figure><iframe class="embed embed-map" src="visuals/fig6_map_damage_per_death.html" title="World map colored by the median ratio of reported economic damage to reported fatalities in each country" loading="lazy"></iframe></figure></div></div>
-<div class="fig-note reveal"><div class="fig-note-inner"><b>Key Takeaway</b>The reported balance between economic damage and fatalities varies considerably from country to country.</div></div>
+<div class="fig-note reveal"><div class="fig-note-inner"><b>Figure note</b>The 30 colored countries each have at least three events with reported fatalities, reported damage, and income data (n = 410). In the 86 grey countries, fewer than three events meet these criteria. Examples of the median ratio of reported damage to reported fatalities: Afghanistan US$79,000; Nepal US$350,000; the United States US$65.0 million; and Japan US$66.8 million (2024 dollars).</div></div>
 </section>
 <section class="chapter closing" id="closing">
       <div class="chapter-head reveal"><div class="chapter-meta"><span class="kicker">The story in brief</span></div><h2>Closing</h2></div>
@@ -632,21 +668,6 @@
         <li>The charts are based on different subsets of the data (for example, 410 and 438 events); their figures should not be compared directly.</li>
         <li>Only countries with at least three usable events are colored on the map. Medians based on a small number of events can be strongly influenced by individual major earthquakes.</li>
       </ul></div>
-    </section>
-    <section class="chapter limits" id="references">
-      <div class="chapter-head reveal"><h2>References</h2></div>
-      <div class="limits-card refs-card reveal"><ul>
-        <li>NOAA National Centers for Environmental Information. Significant Earthquake Database. <a href="https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/search" target="_blank" rel="noopener">https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/search</a></li>
-        <li>World Bank. GDP per capita (constant 2015 US$), NY.GDP.PCAP.KD. <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.KD" target="_blank" rel="noopener">https://data.worldbank.org/indicator/NY.GDP.PCAP.KD</a></li>
-        <li>Federal Reserve Bank of St. Louis (FRED). Consumer Price Index for All Urban Consumers: All Items in U.S. City Average, CPIAUCNS. <a href="https://fred.stlouisfed.org/series/CPIAUCNS" target="_blank" rel="noopener">https://fred.stlouisfed.org/series/CPIAUCNS</a></li>
-      </ul></div>
-    </section>
-    <section class="chapter" id="repository">
-      <div class="chapter-head reveal"><h2>Behind the Analysis</h2></div>
-      <div class="repo-cta reveal">
-        <p>Reproduce every figure, check the data cleaning steps and explore the full code on GitHub.</p>
-        <a class="primary-action" href="https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-save-the-pandas" target="_blank" rel="noopener">View the Project on GitHub <span aria-hidden="true">↗</span></a>
-      </div>
     </section>
   </main>
   <footer class="site-footer">Sources: NOAA Significant Earthquakes · World Bank GDP per capita · FRED CPI<br><strong>IE 421</strong> · Save the Pandas · Restless Earth</footer>
@@ -1155,30 +1176,62 @@
     })();
   </script>
 
+  <div class="figure-lightbox" id="figure-lightbox" role="dialog" aria-modal="true" aria-label="Full-screen figure view">
+    <button class="figure-lightbox-close" id="figure-lightbox-close" type="button" aria-label="Close full-screen figure">&times;</button>
+    <img id="figure-lightbox-image" alt="">
+  </div>
   <script>
-    // Map figure: make the Plotly page inside the iframe transparent and its text light (same-origin only).
     (function () {
-      var frame = document.querySelector('iframe.embed-map');
-      if (!frame) return;
-      var C = '#e7eff6', T = 'rgba(0,0,0,0)';
-      function restyleMap() {
-        try {
-          var w = frame.contentWindow, d = frame.contentDocument;
-          var gd = d && d.querySelector('.plotly-graph-div');
-          if (!w || !w.Plotly || !gd) return;
-          d.documentElement.style.background = d.body.style.background = 'transparent';
-          var lay = { paper_bgcolor: T, plot_bgcolor: T, 'font.color': C, 'title.font.color': C,
-            'geo.bgcolor': T,
-            'coloraxis.colorbar.tickfont.color': C, 'coloraxis.colorbar.title.font.color': C };
-          (gd.layout.annotations || []).forEach(function (a, i) { lay['annotations[' + i + '].font.color'] = C; });
-          w.Plotly.relayout(gd, lay);
-          w.Plotly.restyle(gd, { 'colorbar.tickfont.color': C, 'colorbar.title.font.color': C });
-        } catch (e) { /* cross-origin (e.g. opened as a local file): leave the map as it is */ }
+      var lightbox = document.getElementById("figure-lightbox");
+      var enlargedImage = document.getElementById("figure-lightbox-image");
+      var closeButton = document.getElementById("figure-lightbox-close");
+      var activeImage = null;
+      var previousOverflow = "";
+      var figureImages = document.querySelectorAll(
+        "#same-quake .figure-card img, " +
+        "#tsunami-effect .figure-card img, " +
+        "#one-in-two .figure-card img, " +
+        "#impacts-diverge .figure-card img"
+      );
+
+      function closeLightbox() {
+        if (!lightbox.classList.contains("is-open")) return;
+        lightbox.classList.remove("is-open");
+        enlargedImage.removeAttribute("src");
+        document.body.style.overflow = previousOverflow;
+        if (activeImage) activeImage.focus();
+        activeImage = null;
       }
-      frame.addEventListener('load', restyleMap);
-      if (frame.contentDocument && frame.contentDocument.readyState === 'complete') restyleMap();
+
+      figureImages.forEach(function (figureImage) {
+        figureImage.addEventListener("click", function () {
+          activeImage = figureImage;
+          previousOverflow = document.body.style.overflow;
+          enlargedImage.src = figureImage.currentSrc || figureImage.src;
+          enlargedImage.alt = figureImage.alt || "Enlarged figure";
+          lightbox.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+          closeButton.focus();
+        });
+        figureImage.setAttribute("tabindex", "0");
+        figureImage.setAttribute("role", "button");
+        figureImage.setAttribute("aria-label", "Open figure in full screen");
+        figureImage.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            figureImage.click();
+          }
+        });
+      });
+
+      closeButton.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeLightbox();
+      });
     })();
   </script>
-
 </body>
 </html>
