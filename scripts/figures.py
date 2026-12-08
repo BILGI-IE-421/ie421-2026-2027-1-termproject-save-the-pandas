@@ -979,7 +979,7 @@ def country_layer(c):
 
     return go.Choropleth(
         locations=c["ISO3"], z=np.log10(c["median_upd"]), locationmode="ISO-3",
-        colorscale="Magma", zmin=5, zmax=8,
+        colorscale="Magma_r", zmin=5, zmax=8,
         marker_line_color="white", marker_line_width=0.5,
         colorbar=dict(
             title="Median damage per<br>reported death (2024 US$)<br><span style='font-size:8px'> </span>",
