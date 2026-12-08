@@ -3,11 +3,6 @@
 List every use of an AI assistant (ChatGPT, Claude, Copilot, Gemini, etc.) in this project. Every member must be able to explain all submitted code and figures.
 
 | Date | Tool | Task (what you asked) | Where it is used (file/section) | What you verified and how |
-# AI usage statement
-
-List every use of an AI assistant (ChatGPT, Claude, Copilot, Gemini, etc.) in this project. Every member must be able to explain all submitted code and figures.
-
-| Date | Tool | Task (what you asked) | Where it is used (file/section) | What you verified and how |
 |---|---|---|---|---|
 | 2026-11-16 | ChatGPT | Requested assistance with developing and debugging the data downloading script. | `scripts/download_data.py` | Ran the script  and verified that the datasets were downloaded successfully. Checked the output record counts. |
 | 2026-11-16 | ChatGPT | Requested assistance with data preprocessing, including cleaning, transforming, merging datasets from different sources, handling missing values, and resolving implementation issues. | `scripts/preprocess.py` | Reviewed the preprocessing steps, checked the resulting dataset structure and columns, and inspected the output (cleaned_data.csv) CSV files. |
