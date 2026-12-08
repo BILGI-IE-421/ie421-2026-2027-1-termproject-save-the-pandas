@@ -500,10 +500,12 @@
 
     /* ===== Figures: white chart backgrounds blended into the dark page ===== */
     .figure-card { background: var(--bg); }
-    .figure-card img, .figure-card .embed {
-      background: transparent;
-      filter: invert(1) hue-rotate(180deg) saturate(1.15) brightness(.96);
-      mix-blend-mode: screen;
+
+    .figure-card img,
+    .figure-card .embed:not(.embed-map) {
+    background: transparent;
+    filter: invert(1) hue-rotate(180deg) saturate(1.15) brightness(.96);
+    mix-blend-mode: screen;
     }
   </style>
 </head>
