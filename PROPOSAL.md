@@ -1,4 +1,4 @@
-# Exploring the Human and Economic Impacts of Significant Earthquakes
+# One Planet Different Impacts
 
 **Team:** save-the-pandas · **Theme:** T1 Restless Earth
 
